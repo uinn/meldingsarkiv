@@ -1,0 +1,72 @@
+name: Question
+description: Ask a question about the project
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Question
+
+        **Before asking:**
+        - Check the [Documentation](../README.md)
+        - Search [existing issues](../issues?q=is%3Aissue)
+        - Check [Discussions](../discussions) (if available)
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Question Category
+      options:
+        - Usage / How-to
+        - Configuration
+        - Integration
+        - Best practices
+        - Troubleshooting
+        - Architecture / Design
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: What would you like to know?
+      placeholder: Ask your question here...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Provide context to help us understand your question better
+      placeholder: |
+        - What are you trying to accomplish?
+        - What have you already tried?
+        - What environment are you using?
+    validations:
+      required: false
+
+  - type: textarea
+    id: research
+    attributes:
+      label: What I've Already Tried
+      description: What documentation or resources have you already checked?
+      placeholder: |
+        - Searched docs for X
+        - Tried configuration Y
+        - Found issue #123 but it didn't help because...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched the documentation
+          required: true
+        - label: I have searched existing issues
+          required: true

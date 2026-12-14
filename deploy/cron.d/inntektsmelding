@@ -1,0 +1,9 @@
+# Inntektsmelding-arkiv: nightly run (docs/oppsett.md, avsnitt 10). Install as /etc/cron.d/inntektsmelding (mode 0644).
+# Output means warnings or errors; cron mails it.
+# Change MAILTO to the address that should get those mails (institusjon.example is a placeholder).
+MAILTO=drift@institusjon.example
+SHELL=/bin/bash
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+# Change ARCHIVER_SHARE to the mount point of your archive share (add ARCHIVER_SHARE_FSTYPE=nfs4 etc. if it is not cifs).
+ARCHIVER_SHARE=/mnt/nav-arkiv
+0 1 * * * root /opt/inntektsmelding/current/deploy/run-archiver.sh

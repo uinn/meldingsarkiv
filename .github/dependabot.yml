@@ -1,0 +1,104 @@
+version: 2
+
+registries: {}
+  # Configure private registries if needed
+  # npm-registry:
+  #   type: npm-registry
+  #   url: https://npm.pkg.github.com
+  #   token: ${{ secrets.NPM_TOKEN }}
+
+updates:
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Oslo"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "actions"
+    reviewers: []
+    # groups:
+    #   actions:
+    #     patterns:
+    #       - "actions/*"
+
+  # Uncomment and configure additional ecosystems as needed:
+
+  # npm (Node.js)
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #   open-pull-requests-limit: 10
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels:
+  #     - "dependencies"
+  #     - "javascript"
+  #   groups:
+  #     development-dependencies:
+  #       dependency-type: "development"
+  #     production-dependencies:
+  #       dependency-type: "production"
+
+  # pip (Python)
+  # - package-ecosystem: "pip"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels:
+  #     - "dependencies"
+  #     - "python"
+
+  # Composer (PHP)
+  # - package-ecosystem: "composer"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels:
+  #     - "dependencies"
+  #     - "php"
+
+  # Maven (Java)
+  # - package-ecosystem: "maven"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels:
+  #     - "dependencies"
+  #     - "java"
+
+  # Docker
+  # - package-ecosystem: "docker"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels:
+  #     - "dependencies"
+  #     - "docker"
+
+  # Terraform
+  # - package-ecosystem: "terraform"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   commit-message:
+  #     prefix: "deps"
+  #   labels:
+  #     - "dependencies"
+  #     - "infrastructure"

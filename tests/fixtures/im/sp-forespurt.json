@@ -1,0 +1,42 @@
+{
+  "sourceId": "sykepenger",
+  "ytelse": "sykepenger",
+  "id": "im-sp-1",
+  "fnr": "01019912345",
+  "json": {
+    "loepenr": 7,
+    "id": "im-sp-1",
+    "navReferanseId": "nav-ref-1",
+    "sykmeldtFnr": "01019912345",
+    "aarsakInnsending": "Ny",
+    "typeInnsending": "FORESPURT",
+    "status": "GODKJENT",
+    "innsendtTid": "2026-01-15T10:30:12.123",
+    "versjon": 1,
+    "valideringsfeil": null,
+    "flereArbeidsforhold": null,
+    "agp": {
+      "perioder": [{"fom": "2025-12-12", "tom": "2025-12-27"}],
+      "egenmeldinger": [],
+      "redusertLoennIAgp": null
+    },
+    "inntekt": {
+      "beloep": 55000.0,
+      "inntektsdato": "2025-12-28",
+      "endringAarsaker": []
+    },
+    "refusjon": {
+      "beloepPerMaaned": 55000.0,
+      "endringer": [],
+      "sluttdato": null
+    },
+    "naturalytelser": [],
+    "arbeidsgiver": {
+      "orgnr": "888888888",
+      "tlf": "62430000",
+      "kontaktinformasjon": "Kari Kontakt"
+    },
+    "avsender": {"systemNavn": "NAV_PORTAL", "systemVersjon": "1.0"}
+  },
+  "sykmeldingsperioder": [{"fom": "2026-01-01", "tom": "2026-01-14"}]
+}

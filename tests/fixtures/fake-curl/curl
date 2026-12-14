@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Fake curl for tests/AltinnHelperTest.php: answers by URL (last argument) and logs every URL.
+# FAKE_STATUS_MP / FAKE_STATUS_EXCHANGE / FAKE_STATUS_API set the HTTP status; FAKE_BODY_API the API body.
+url=${*: -1}
+echo "$url" >> "${FAKE_CURL_LOG:-/dev/null}"
+case "$url" in
+    */exchange/maskinporten)
+        s=${FAKE_STATUS_EXCHANGE:-200}; printf '"x.y.z"'
+        ;;
+    */maskinporten*)
+        s=${FAKE_STATUS_MP:-200}
+        [[ $s == 200 ]] && printf '{"access_token":"e30.eyJzY29wZSI6Im5hdjpoZWxzZXl0ZWxzZXIvc3lrZXBlbmdlciJ9.c"}' || printf '{"error":"invalid_client"}'
+        ;;
+    *)
+        s=${FAKE_STATUS_API:-200}; printf '%s' "${FAKE_BODY_API:-{\}}"
+        ;;
+esac
+printf '\n%s' "$s"

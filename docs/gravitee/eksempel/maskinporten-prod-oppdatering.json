@@ -1,0 +1,618 @@
+{
+  "name": "Maskinporten prod",
+  "crossId": "779133a4-7c08-58a2-9609-55aff2b97871",
+  "version": "1",
+  "execution_mode": "v3",
+  "description": "Maskinporten Token API",
+  "visibility": "PRIVATE",
+  "picture": null,
+  "flows": [
+    {
+      "id": "28f11666-5d8a-5886-a264-4ea6cd81029a",
+      "name": "Hent token",
+      "path-operator": {
+        "path": "/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "IPFiltering",
+          "description": "IP-filter",
+          "enabled": true,
+          "policy": "ip-filtering",
+          "configuration": {
+            "lookupIpVersion": "ALL",
+            "blacklistIps": [],
+            "matchAllFromXForwardedFor": false,
+            "whitelistIps": [
+              "192.0.2.1/24",
+              "192.0.2.2/24",
+              "192.0.2.3/24",
+              "192.0.2.4/24",
+              "192.0.2.5/24",
+              "192.0.2.6/24",
+              "2001:db8::1/64"
+            ],
+            "useCustomIPAddress": false
+          }
+        },
+        {
+          "name": "Valider iss og scope",
+          "description": "F3",
+          "enabled": true,
+          "policy": "policy-request-validation",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "400",
+            "rules": [
+              {
+                "input": "{#request.headers['iss'] != null && #request.headers['iss'].size() == 1 && #request.headers['scope'] != null && #request.headers['scope'].size() == 1}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "Send nøyaktig én iss- og én scope-header"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Generate JWT",
+          "description": "",
+          "enabled": true,
+          "policy": "policy-generate-jwt",
+          "configuration": {
+            "expiresIn": 118,
+            "x509CertificateChain": "NONE",
+            "expiresInUnit": "SECONDS",
+            "signature": "RSA_RS256",
+            "kid": "maskinporten-kid",
+            "audiences": [
+              "https://maskinporten.no/"
+            ],
+            "issuer": "{#request.headers['iss'][0]}",
+            "content": "SETT_INN",
+            "customClaims": [
+              {
+                "name": "scope",
+                "value": "{#request.headers['scope'][0]}"
+              },
+              {
+                "name": "authorization_details",
+                "value": "{#context.attributes['mpRarList']}"
+              }
+            ],
+            "secretBase64Encoded": false,
+            "keyResolver": "INLINE"
+          }
+        },
+        {
+          "name": "Override HTTP Method",
+          "description": "F2: Maskinporten krever POST",
+          "enabled": true,
+          "policy": "policy-override-request-method",
+          "configuration": {
+            "method": "POST"
+          }
+        },
+        {
+          "name": "Assign content",
+          "description": "",
+          "enabled": true,
+          "policy": "policy-assign-content",
+          "configuration": {
+            "scope": "REQUEST",
+            "body": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${context.attributes['jwt.generated']}"
+          }
+        },
+        {
+          "name": "Transform Query Parameters",
+          "description": "",
+          "enabled": true,
+          "policy": "transform-queryparams",
+          "configuration": {
+            "removeQueryParameters": [
+              "scope",
+              "iss"
+            ]
+          }
+        },
+        {
+          "name": "Transform Headers",
+          "description": "",
+          "enabled": true,
+          "policy": "transform-headers",
+          "configuration": {
+            "addHeaders": [
+              {
+                "name": "Content-type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "scope": "REQUEST",
+            "removeHeaders": [
+              "iss",
+              "X-Gravitee-Api-Key",
+              "scope"
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    }
+  ],
+  "gravitee": "2.0.0",
+  "flow_mode": "BEST_MATCH",
+  "resources": [
+    {
+      "name": "token-cache",
+      "type": "cache",
+      "enabled": true,
+      "configuration": {
+        "timeToLiveSeconds": 90,
+        "timeToIdleSeconds": 0,
+        "maxEntriesLocalHeap": 1000
+      }
+    }
+  ],
+  "properties": [
+    {
+      "key": "nav_client_id",
+      "value": "00000000-0000-4000-8000-000000000001",
+      "encrypted": false
+    },
+    {
+      "key": "systembruker_orgnr",
+      "value": "999999999",
+      "encrypted": false
+    }
+  ],
+  "labels": [
+    "Backend",
+    "Token"
+  ],
+  "pages": [
+    {
+      "id": "824661b3-108d-5c95-b6ed-2edf2878477c",
+      "crossId": "fdea9d11-402c-5b6d-86d2-1f73a637b7b5",
+      "hrid": "824661b3-108d-5c95-b6ed-2edf2878477c",
+      "name": "Aside",
+      "type": "SYSTEM_FOLDER",
+      "order": 0,
+      "published": true,
+      "visibility": "PUBLIC",
+      "contentType": "application/json",
+      "homepage": false,
+      "parentPath": "",
+      "excludedAccessControls": false,
+      "accessControls": [],
+      "api": "57915b00-889c-5f30-b290-600993b4dddb"
+    }
+  ],
+  "plans": [
+    {
+      "id": "908e9678-5815-5a7b-a25b-d5761d9ce231",
+      "definitionVersion": "2.0.0",
+      "crossId": "e5938b18-66cd-568e-8d8e-1741ce51a756",
+      "hrid": "908e9678-5815-5a7b-a25b-d5761d9ce231",
+      "name": "Eksisterende plan 1",
+      "description": "",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{ }",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "57915b00-889c-5f30-b290-600993b4dddb",
+      "order": 1,
+      "characteristics": [],
+      "tags": [],
+      "paths": {
+        "/": []
+      },
+      "comment_required": true,
+      "flows": [
+        {
+          "id": "03357a68-5bad-5dfc-ae67-66dff45ef06f",
+          "name": "Eksisterende plan 1",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Cache-nøkkel",
+              "description": "Plan, klient-ID og scope; regnes ut før headerne fjernes",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpCacheKey",
+                    "value": "Eksisterende plan 1|{#request.headers['iss']}|{#request.headers['scope']}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cache",
+              "description": "Token per applikasjon, plan, klient-ID og scope",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "timeToLiveSeconds": 90,
+                "cacheName": "token-cache",
+                "methods": [
+                  "GET"
+                ],
+                "scope": "APPLICATION",
+                "key": "{#context.attributes['mpCacheKey']}"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "7613567a-b286-5f13-969a-290acdd6c77d",
+      "definitionVersion": "2.0.0",
+      "crossId": "a4212fbf-6833-54a7-a4a5-394791cf9ee6",
+      "hrid": "7613567a-b286-5f13-969a-290acdd6c77d",
+      "name": "Eksisterende plan 2",
+      "description": "",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{\n  \"propagateApiKey\" : false\n}",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "57915b00-889c-5f30-b290-600993b4dddb",
+      "order": 0,
+      "characteristics": [],
+      "tags": [],
+      "paths": {},
+      "excluded_groups": [],
+      "comment_required": true,
+      "flows": [
+        {
+          "id": "a07346e9-6541-53f8-88bc-2ae3113c7fdc",
+          "name": "Eksisterende plan 2",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Cache-nøkkel",
+              "description": "Plan, klient-ID og scope; regnes ut før headerne fjernes",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpCacheKey",
+                    "value": "Eksisterende plan 2|{#request.headers['iss']}|{#request.headers['scope']}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cache",
+              "description": "Token per applikasjon, plan, klient-ID og scope",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "timeToLiveSeconds": 90,
+                "cacheName": "token-cache",
+                "methods": [
+                  "GET"
+                ],
+                "scope": "APPLICATION",
+                "key": "{#context.attributes['mpCacheKey']}"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "a9c54948-2d84-5403-8ed5-e06c0713520e",
+      "definitionVersion": "2.0.0",
+      "crossId": "d5ca3337-2895-52e5-8e32-9f5d7e332171",
+      "hrid": "a9c54948-2d84-5403-8ed5-e06c0713520e",
+      "name": "Eksisterende plan 3",
+      "description": "",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{ }",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "57915b00-889c-5f30-b290-600993b4dddb",
+      "order": 0,
+      "characteristics": [],
+      "tags": [],
+      "paths": {},
+      "comment_required": true,
+      "flows": [
+        {
+          "id": "b79dc799-1a9d-5e45-9981-1dbce71e56ea",
+          "name": "Eksisterende plan 3",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Cache-nøkkel",
+              "description": "Plan, klient-ID og scope; regnes ut før headerne fjernes",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpCacheKey",
+                    "value": "Eksisterende plan 3|{#request.headers['iss']}|{#request.headers['scope']}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cache",
+              "description": "Token per applikasjon, plan, klient-ID og scope",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "timeToLiveSeconds": 90,
+                "cacheName": "token-cache",
+                "methods": [
+                  "GET"
+                ],
+                "scope": "APPLICATION",
+                "key": "{#context.attributes['mpCacheKey']}"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "90fdb35e-f08a-51b8-8111-9cc44edbd7f2",
+      "hrid": "90fdb35e-f08a-51b8-8111-9cc44edbd7f2",
+      "crossId": "e31ef779-163c-56e6-abdf-2e575c5b09ad",
+      "api": "57915b00-889c-5f30-b290-600993b4dddb",
+      "definitionVersion": "2.0.0",
+      "name": "NAV inntektsmelding plan",
+      "description": "Token med Altinn systembruker-claim for institusjonen (999999999). Bare NAV-scopene.",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{ }",
+      "type": "API",
+      "status": "PUBLISHED",
+      "order": 3,
+      "characteristics": [],
+      "tags": [],
+      "excluded_groups": [],
+      "comment_required": true,
+      "paths": {},
+      "flows": [
+        {
+          "id": "3cd706fe-0824-552d-897d-253e8257dcd0",
+          "name": "NAV inntektsmelding",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Valider NAV-scope",
+              "description": "Bare de tre NAV-scopene",
+              "enabled": true,
+              "policy": "policy-request-validation",
+              "configuration": {
+                "scope": "REQUEST",
+                "status": "400",
+                "rules": [
+                  {
+                    "input": "{#request.headers['scope'] != null && #request.headers['scope'].size() == 1 && #request.headers['scope'][0].matches('^(nav:helseytelser/sykepenger|nav:inntektsmelding/foreldrepenger|nav:inntektsmelding/sif)$')}",
+                    "isRequired": true,
+                    "constraint": {
+                      "type": "PATTERN",
+                      "parameters": [
+                        "^true$"
+                      ],
+                      "message": "scope mangler eller er ikke et NAV-scope"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Sett klient-ID",
+              "description": "Klienten som er bundet til systemet i Altinn; den som kaller kan ikke velge",
+              "enabled": true,
+              "policy": "transform-headers",
+              "configuration": {
+                "scope": "REQUEST",
+                "addHeaders": [
+                  {
+                    "name": "iss",
+                    "value": "{#properties['nav_client_id']}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "RAR 1/3",
+              "description": "",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpSysOrg",
+                    "value": "{({'authority':'iso6523-actorid-upis','ID':'0192:' + #properties['systembruker_orgnr']})}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "RAR 2/3",
+              "description": "",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpRar",
+                    "value": "{({'type':'urn:altinn:systemuser','systemuser_org':#context.attributes['mpSysOrg']})}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "RAR 3/3",
+              "description": "",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpRarList",
+                    "value": "{({true ? #context.attributes['mpRar'] : null})}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cache-nøkkel",
+              "description": "Plan, klient-ID og scope; regnes ut før headerne fjernes",
+              "enabled": true,
+              "policy": "policy-assign-attributes",
+              "configuration": {
+                "scope": "REQUEST",
+                "attributes": [
+                  {
+                    "name": "mpCacheKey",
+                    "value": "NAV inntektsmelding plan|{#request.headers['iss']}|{#request.headers['scope']}"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Cache",
+              "description": "Token per applikasjon, plan, klient-ID og scope",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "cacheName": "token-cache",
+                "key": "{#context.attributes['mpCacheKey']}",
+                "timeToLiveSeconds": 90,
+                "methods": [
+                  "GET",
+                  "POST"
+                ],
+                "scope": "APPLICATION"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "id": "57915b00-889c-5f30-b290-600993b4dddb",
+  "path_mappings": [],
+  "proxy": {
+    "virtual_hosts": [
+      {
+        "path": "/maskinporten"
+      }
+    ],
+    "strip_context_path": false,
+    "preserve_host": false,
+    "logging": {
+      "mode": "NONE"
+    },
+    "groups": [
+      {
+        "name": "DEFAULT",
+        "endpoints": [
+          {
+            "name": "PROD",
+            "target": "https://maskinporten.no/token",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": true,
+            "headers": []
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "services": {
+          "discovery": {
+            "enabled": false
+          }
+        },
+        "proxy": {
+          "enabled": false,
+          "useSystemProxy": false,
+          "host": "null",
+          "port": 0,
+          "type": "HTTP"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 10000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "followRedirects": false,
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        },
+        "ssl": {
+          "trustAll": false,
+          "hostnameVerifier": true
+        }
+      }
+    ]
+  },
+  "response_templates": {},
+  "disable_membership_notifications": false
+}

@@ -1,0 +1,31 @@
+{
+  "sourceId": "k9",
+  "ytelse": "PLEIEPENGER_SYKT_BARN",
+  "id": "im-psb-1",
+  "fnr": "01019912345",
+  "json": {
+    "inntektsmeldingId": "im-psb-1",
+    "loepenr": 5,
+    "status": "GODKJENT",
+    "ytelse": "PLEIEPENGER_SYKT_BARN",
+    "soekerFnr": "01019912345",
+    "startdato": "2026-12-07",
+    "innsendtTid": "2026-11-05T14:16:20",
+    "arbeidsgiver": {
+      "orgnr": "999999999",
+      "kontaktperson": {"navn": "Kari Kontakt", "telefonnummer": "99999999"}
+    },
+    "avsender": {"systemNavn": "NAV_NO", "systemVersjon": "1.0"},
+    "inntekt": {
+      "beloep": 40000.0,
+      "inntektsdato": "2026-12-07",
+      "endringAarsaker": [{"aarsak": "Ferietrekk"}]
+    },
+    "refusjon": {
+      "beloepPerMaaned": 40000.0,
+      "endringer": [{"fom": "2026-12-07", "beloepPerMaaned": 40000.0}]
+    },
+    "naturalytelser": []
+  },
+  "sykmeldingsperioder": null
+}

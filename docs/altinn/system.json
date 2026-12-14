@@ -1,0 +1,25 @@
+{
+  "id": "SETT_INN_ORGNR_inntektsmelding-arkiv",
+  "vendor": { "ID": "0192:SETT_INN_ORGNR" },
+  "name": {
+    "nb": "SETT_INN_KORTNAVN inntektsmelding-arkiv",
+    "nn": "SETT_INN_KORTNAVN inntektsmelding-arkiv",
+    "en": "SETT_INN_KORTNAVN income report archive"
+  },
+  "description": {
+    "nb": "Henter sykmeldinger, søknader og inntektsmeldinger fra NAV til arkivet hos SETT_INN_KORTNAVN (kun lesing).",
+    "nn": "Hentar sjukmeldingar, søknader og inntektsmeldingar frå NAV til arkivet hos SETT_INN_KORTNAVN (berre lesing).",
+    "en": "Fetches sick notes, applications and income reports from NAV into the archive of SETT_INN_KORTNAVN (read only)."
+  },
+  "rights": [
+    { "resource": [ { "id": "urn:altinn:resource", "value": "nav_sykepenger_inntektsmelding" } ] },
+    { "resource": [ { "id": "urn:altinn:resource", "value": "nav_sykepenger_sykmelding" } ] },
+    { "resource": [ { "id": "urn:altinn:resource", "value": "nav_sykepenger_soeknad" } ] },
+    { "resource": [ { "id": "urn:altinn:resource", "value": "nav_foreldrepenger_inntektsmelding" } ] },
+    { "resource": [ { "id": "urn:altinn:resource", "value": "nav_sykdom-i-familien_inntektsmelding" } ] }
+  ],
+  "accessPackages": [],
+  "clientId": [ "SETT_INN_CLIENT_ID" ],
+  "allowedRedirectUrls": [],
+  "isVisible": true
+}

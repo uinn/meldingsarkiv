@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Fake composer: "installs" vendor/; FAKE_COMPOSER_EXIT makes it fail.
+mkdir -p vendor
+exit "${FAKE_COMPOSER_EXIT:-0}"

@@ -1,0 +1,63 @@
+{
+  "sourceId": "k9",
+  "ytelse": "OMSORGSPENGER",
+  "id": "im-omp-2",
+  "fnr": "01019912345",
+  "json": {
+    "inntektsmeldingId": "im-omp-2",
+    "loepenr": 7,
+    "status": "GODKJENT",
+    "ytelse": "OMSORGSPENGER",
+    "soekerFnr": "01019912345",
+    "startdato": "2026-10-21",
+    "innsendtTid": "2026-10-23T09:30:15",
+    "arbeidsgiver": {
+      "orgnr": "999999999",
+      "kontaktperson": {
+        "navn": "Kari Kontakt",
+        "telefonnummer": "99999999"
+      }
+    },
+    "avsender": {
+      "systemNavn": "NAV_NO",
+      "systemVersjon": "1.0"
+    },
+    "inntekt": {
+      "beloep": 51884.0,
+      "inntektsdato": "2026-10-21",
+      "endringAarsaker": [
+        {
+          "aarsak": "Tariffendring",
+          "fom": "2026-05-01",
+          "bleKjentFom": "2026-10-19"
+        }
+      ]
+    },
+    "refusjon": {
+      "beloepPerMaaned": null,
+      "endringer": [
+        {
+          "fom": "2026-10-21",
+          "beloepPerMaaned": null
+        }
+      ]
+    },
+    "naturalytelser": [],
+    "omsorgspengerInfo": {
+      "harUtbetaltPliktigeDager": true,
+      "fraværHeleDagenPerioder": [
+        {
+          "fom": "2026-10-21",
+          "tom": "2026-10-21"
+        }
+      ],
+      "fravaerDelerAvDager": [
+        {
+          "dato": "2026-10-23",
+          "timer": 3.5
+        }
+      ]
+    }
+  },
+  "sykmeldingsperioder": null
+}

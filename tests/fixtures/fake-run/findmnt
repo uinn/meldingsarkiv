@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Fake findmnt: FAKE_MOUNTED=0 simulates the share's CIFS mount missing.
+echo "findmnt $*" >> "$FAKE_LOG"
+[[ ${FAKE_MOUNTED:-1} == 1 ]] && { echo "/mnt/share //server/share cifs"; exit 0; }
+exit 1

@@ -1,0 +1,160 @@
+# Configuration for the PR Labeler action
+# Labels are applied based on file paths changed in the PR
+# Docs: https://github.com/actions/labeler
+
+# GitHub Actions and workflows
+actions:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**/*
+          - .github/actions/**/*
+
+# CI/CD configuration
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**/*
+          - .gitlab-ci.yml
+          - Jenkinsfile
+          - azure-pipelines.yml
+
+# Dependencies
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - package.json
+          - package-lock.json
+          - yarn.lock
+          - pnpm-lock.yaml
+          - requirements.txt
+          - requirements*.txt
+          - Pipfile
+          - Pipfile.lock
+          - poetry.lock
+          - pyproject.toml
+          - Gemfile
+          - Gemfile.lock
+          - go.mod
+          - go.sum
+          - Cargo.toml
+          - Cargo.lock
+          - composer.json
+          - composer.lock
+          - pom.xml
+          - build.gradle
+          - renovate.json
+          - .nvmrc
+          - .node-version
+          - .python-version
+
+# Configuration files
+config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '*.config.js'
+          - '*.config.ts'
+          - '*.config.mjs'
+          - .editorconfig
+          - .eslintrc*
+          - .prettierrc*
+          - .stylelintrc*
+          - tsconfig*.json
+          - .yamllint.yml
+          - .gitignore
+          - .gitattributes
+          - commitlint.config.js
+          - .pre-commit-config.yaml
+          - .env.example
+
+# Documentation
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '*.md'
+          - docs/**/*
+          - doc/**/*
+          - documentation/**/*
+          - mkdocs.yml
+          - .readthedocs.yml
+          - CHANGELOG*
+          - LICENSE*
+
+# Tests
+test:
+  - changed-files:
+      - any-glob-to-any-file:
+          - test/**/*
+          - tests/**/*
+          - __tests__/**/*
+          - '*_test.go'
+          - '*_test.py'
+          - '*.test.js'
+          - '*.test.ts'
+          - '*.spec.js'
+          - '*.spec.ts'
+          - jest.config.*
+          - pytest.ini
+          - .coveragerc
+          - coverage/**/*
+
+# Source code
+source:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/**/*
+          - lib/**/*
+          - app/**/*
+          - pkg/**/*
+          - internal/**/*
+
+# API changes
+api:
+  - changed-files:
+      - any-glob-to-any-file:
+          - api/**/*
+          - openapi/**/*
+          - swagger/**/*
+          - '*.openapi.yaml'
+          - '*.swagger.yaml'
+
+# Database/migrations
+database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - migrations/**/*
+          - db/**/*
+          - database/**/*
+          - prisma/**/*
+          - drizzle/**/*
+
+# Docker/containers
+docker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - Dockerfile*
+          - docker-compose*.yml
+          - docker-compose*.yaml
+          - .dockerignore
+
+# Infrastructure as Code
+infrastructure:
+  - changed-files:
+      - any-glob-to-any-file:
+          - terraform/**/*
+          - '*.tf'
+          - ansible/**/*
+          - helm/**/*
+          - k8s/**/*
+          - kubernetes/**/*
+          - charts/**/*
+
+# Security-related changes
+security:
+  - changed-files:
+      - any-glob-to-any-file:
+          - SECURITY.md
+          - .github/SECURITY.md
+          - security/**/*
+          - '**/auth/**/*'
+          - '**/authentication/**/*'
+          - '**/authorization/**/*'

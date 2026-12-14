@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dokumentasjon
+    url: https://github.com/uinn/meldingsarkiv/blob/main/docs/oppsett.md
+    about: Les oppsettet og feilsøkingen før du lager en sak.
+  - name: Sikkerhetsfeil
+    url: https://github.com/uinn/meldingsarkiv/security/advisories/new
+    about: Meld sikkerhetsfeil privat, ikke som en vanlig sak.

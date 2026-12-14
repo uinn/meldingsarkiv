@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Fake ssh for tests/DeployScriptTest.php: drops options and host, runs the remote command locally (stdin kept).
+while [[ $1 == -o ]]; do shift 2; done
+shift
+exec bash -c "$*"

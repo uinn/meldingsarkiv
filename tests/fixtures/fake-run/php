@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Fake php for tests/RunArchiverScriptTest.php: logs "XDEBUG_MODE=<v> <script>" per call; behaves by script.
+# REAL_PHP set: state-count.php runs for real with that binary.
+echo "XDEBUG_MODE=${XDEBUG_MODE:-unset} $(basename "$1")" >> "$FAKE_LOG"
+case "$(basename "$1")" in
+    state-count.php)  [[ -n ${REAL_PHP:-} ]] && exec "$REAL_PHP" "$@"; echo "${FAKE_STATE_COUNT:-684}" ;;
+    run.php)          [[ -n ${FAKE_RUN_OUT:-} ]] && echo "$FAKE_RUN_OUT" >&2; exit "${FAKE_RUN_EXIT:-0}" ;;
+    backup-state.php) exit 0 ;;
+esac

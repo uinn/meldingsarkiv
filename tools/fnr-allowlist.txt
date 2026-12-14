@@ -1,0 +1,41 @@
+# 11-digit numbers tools/publish.sh lets through. Everything else shaped like a national ID stops a publish.
+# One number per line; lines starting with # are comments. None of these passes the fødselsnummer
+# check digits (mod 11), so none can be a real national ID.
+
+# Synthetic national IDs in tests, fixtures and docs (day/month/year patterns, zero individual numbers)
+01019912345
+01010100000
+01010100001
+01019900001
+02020200000
+02020200002
+02029900002
+03030300000
+03030300003
+03039900003
+04040400000
+04040400004
+05050500000
+05050500001
+05050500005
+06060600006
+07070700007
+08080800008
+09090900009
+# Repeated or counting digits used as IDs in tests
+10000000000
+11111111111
+12345678901
+22222222222
+33333333333
+44444444444
+55555555555
+55555555556
+99999999999
+# Digit runs inside hex commit hashes in composer.lock (sebastian/comparator, sebastian/diff,
+# phar-io/manifest); a dependency update can add new ones
+12399542485
+32390913653
+43759730615
+# Bytes inside the Source Sans 3 font files (fonts/SourceSans3-Regular.ttf, -Semibold.ttf)
+54676676632

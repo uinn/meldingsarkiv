@@ -1,0 +1,30 @@
+{
+  "sourceId": "foreldrepenger",
+  "ytelse": "FORELDREPENGER",
+  "id": "im-fp-1",
+  "fnr": "01019912345",
+  "json": {
+    "inntektsmeldingId": "im-fp-1",
+    "loepenr": 3,
+    "status": "GODKJENT",
+    "ytelse": "FORELDREPENGER",
+    "soekerFnr": "01019912345",
+    "startdato": "2026-11-27",
+    "innsendtTid": "2026-11-05T14:16:20.123",
+    "typeInnsending": "FORESPURT",
+    "forespoerselId": "fr-1",
+    "arbeidsgiver": {
+      "orgnr": "999999999",
+      "kontaktperson": {"navn": "Kari Kontakt", "telefonnummer": "99999999"}
+    },
+    "avsender": {"systemNavn": "NAV_NO", "systemVersjon": "1.0"},
+    "inntekt": {
+      "beloep": 51284.0,
+      "inntektsdato": "2026-11-27",
+      "endringAarsaker": [{"aarsak": "VARIG_LØNNSENDRING", "fom": "2026-05-01"}]
+    },
+    "refusjon": {"beloepPerMaaned": 51284.0, "endringer": [], "sluttdato": null},
+    "naturalytelser": []
+  },
+  "sykmeldingsperioder": null
+}

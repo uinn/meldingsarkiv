@@ -1,0 +1,87 @@
+name: PR Validation
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+  # statuses:write — the semantic-PR action in wip mode posts a commit
+  # status; without it GHES fails with "Resource not accessible".
+  statuses: write
+
+jobs:
+  validate-pr-title:
+    name: Validate PR Title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR title format
+        uses: amannn/action-semantic-pull-request@0723387faaf9b38adef4775cd42cfd5155ed6017 # v5.5.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Require conventional commit format for PR titles
+          # Format: type(scope): description
+          # Examples:
+          #   feat(auth): add login functionality
+          #   fix(api): resolve timeout issue
+          #   docs: update README
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          # Scopes are optional - uncomment to enforce specific scopes
+          # scopes: |
+          #   api
+          #   ui
+          #   core
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+$
+          subjectPatternError: |
+            The subject "{subject}" found in the PR title should start with a lowercase letter.
+            Please update the PR title to follow conventional commit format:
+            type(optional-scope): lowercase description
+
+            Examples:
+            - feat: add new feature
+            - fix(auth): resolve login bug
+            - docs: update API documentation
+          # Allow WIP PRs
+          wip: true
+          validateSingleCommit: false
+
+  validate-pr-body:
+    name: Validate PR Description
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR has description
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const body = pr.body || '';
+
+            // Check if body is empty or just whitespace
+            if (body.trim().length < 50) {
+              core.setFailed('PR description must be at least 50 characters. Please provide a meaningful description of your changes.');
+              return;
+            }
+
+            // Check for template placeholders that weren't filled in
+            const unfilled = [
+              '<!-- ',
+              '[ ]',
+            ];
+
+            // Check if there's at least one checked checkbox or some content
+            const hasContent = body.includes('[x]') || body.length > 200;
+
+            console.log('PR description validation passed');

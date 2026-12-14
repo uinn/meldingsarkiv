@@ -1,0 +1,411 @@
+{
+  "name": "Maskinporten test",
+  "crossId": "5148c35a-a032-5c2b-845a-44183ffa107e",
+  "version": "1",
+  "execution_mode": "v3",
+  "description": "Maskinporten Token API",
+  "visibility": "PRIVATE",
+  "picture": null,
+  "flows": [
+    {
+      "id": "71338f4f-98a8-5236-a8d5-5359c807d2ff",
+      "name": "",
+      "path-operator": {
+        "path": "/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "IPFiltering",
+          "description": "IP-filter",
+          "enabled": true,
+          "policy": "ip-filtering",
+          "configuration": {
+            "lookupIpVersion": "ALL",
+            "blacklistIps": [],
+            "matchAllFromXForwardedFor": false,
+            "whitelistIps": [
+              "192.0.2.1/24",
+              "192.0.2.2/24",
+              "192.0.2.3/24",
+              "192.0.2.4/24",
+              "192.0.2.5/24"
+            ],
+            "useCustomIPAddress": false
+          }
+        },
+        {
+          "name": "Generate JWT",
+          "description": "",
+          "enabled": true,
+          "policy": "policy-generate-jwt",
+          "configuration": {
+            "expiresIn": 118,
+            "x509CertificateChain": "NONE",
+            "expiresInUnit": "SECONDS",
+            "signature": "RSA_RS256",
+            "kid": "f1972ca6-bf78-53fe-b78c-f6b8ad1cbf58",
+            "audiences": [
+              "https://test.maskinporten.no/"
+            ],
+            "issuer": "{#request.headers[iss]}",
+            "content": "SETT_INN",
+            "customClaims": [
+              {
+                "name": "scope",
+                "value": "{#request.headers['scope'][0]}"
+              }
+            ],
+            "secretBase64Encoded": false,
+            "keyResolver": "INLINE"
+          }
+        },
+        {
+          "name": "Assign content",
+          "description": "",
+          "enabled": true,
+          "policy": "policy-assign-content",
+          "configuration": {
+            "scope": "REQUEST",
+            "body": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${context.attributes['jwt.generated']}"
+          }
+        },
+        {
+          "name": "Transform Query Parameters",
+          "description": "",
+          "enabled": true,
+          "policy": "transform-queryparams",
+          "configuration": {
+            "removeQueryParameters": [
+              "scope",
+              "iss"
+            ]
+          }
+        },
+        {
+          "name": "Transform Headers",
+          "description": "",
+          "enabled": true,
+          "policy": "transform-headers",
+          "configuration": {
+            "addHeaders": [
+              {
+                "name": "Content-type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "scope": "REQUEST",
+            "removeHeaders": [
+              "iss",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    },
+    {
+      "id": "818bfa43-2800-5586-be04-e6cbc30e0288",
+      "name": "Overwrite from get to post request",
+      "path-operator": {
+        "path": "/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [
+        "GET"
+      ],
+      "pre": [
+        {
+          "name": "Override HTTP Method",
+          "description": "Description of the override HTTP request method Gravitee Policy",
+          "enabled": true,
+          "policy": "policy-override-request-method",
+          "configuration": {
+            "method": "POST"
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    }
+  ],
+  "gravitee": "2.0.0",
+  "flow_mode": "BEST_MATCH",
+  "resources": [
+    {
+      "name": "token-cache",
+      "type": "cache",
+      "enabled": true,
+      "configuration": {
+        "timeToLiveSeconds": 3599,
+        "timeToIdleSeconds": 0,
+        "maxEntriesLocalHeap": 1000,
+        "type": "cache",
+        "enabled": true
+      }
+    }
+  ],
+  "properties": [],
+  "pages": [
+    {
+      "id": "7cc1565c-6762-5620-b69d-bc1d50357e7e",
+      "crossId": "4545b14a-acf7-507e-9876-048141e6ebc0",
+      "hrid": "7cc1565c-6762-5620-b69d-bc1d50357e7e",
+      "name": "Aside",
+      "type": "SYSTEM_FOLDER",
+      "order": 0,
+      "published": true,
+      "visibility": "PUBLIC",
+      "contentType": "application/json",
+      "homepage": false,
+      "parentPath": "",
+      "excludedAccessControls": false,
+      "accessControls": [],
+      "api": "5855a71c-bb14-50e6-95c4-d89b2ff8cfa2"
+    }
+  ],
+  "plans": [
+    {
+      "id": "52ea0261-cb2e-529c-9e11-553512f7d29e",
+      "definitionVersion": "2.0.0",
+      "crossId": "6f8fc003-3e6e-57c3-808b-86142d539eef",
+      "hrid": "52ea0261-cb2e-529c-9e11-553512f7d29e",
+      "name": "Eksisterende plan 1",
+      "description": "",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{\"propagateApiKey\":false}",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "5855a71c-bb14-50e6-95c4-d89b2ff8cfa2",
+      "order": 0,
+      "characteristics": [],
+      "tags": [],
+      "paths": {},
+      "excluded_groups": [],
+      "comment_required": true,
+      "flows": [
+        {
+          "id": "bb429bd6-9f73-535d-beb9-352ff79c8758",
+          "name": "",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Cache",
+              "description": "",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "timeToLiveSeconds": 3599,
+                "cacheName": "token-cache",
+                "methods": [
+                  "GET",
+                  "OPTIONS",
+                  "HEAD"
+                ],
+                "scope": "APPLICATION",
+                "key": "{#request.headers['scope']}"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "32dd7cc8-10c7-5fb9-8ab0-07f76c71fb11",
+      "definitionVersion": "2.0.0",
+      "crossId": "773fb358-08a5-5879-b35e-c3e3e8238d91",
+      "hrid": "32dd7cc8-10c7-5fb9-8ab0-07f76c71fb11",
+      "name": "Eksisterende plan 2",
+      "description": "",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{}",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "5855a71c-bb14-50e6-95c4-d89b2ff8cfa2",
+      "order": 0,
+      "characteristics": [],
+      "tags": [],
+      "paths": {},
+      "comment_required": true,
+      "flows": [
+        {
+          "id": "c66dbcab-7983-577d-8f04-2550ae9a7b4d",
+          "name": "",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Cache",
+              "description": "",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "timeToLiveSeconds": 119,
+                "cacheName": "token-cache",
+                "methods": [
+                  "GET",
+                  "OPTIONS",
+                  "HEAD"
+                ],
+                "scope": "APPLICATION",
+                "key": "{#request.headers['scope']}"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "969bdbde-fce1-5b3f-a0e4-a1fefa56bd9d",
+      "definitionVersion": "2.0.0",
+      "crossId": "dbf49c57-8c5a-5d89-a4c2-74454320d390",
+      "hrid": "969bdbde-fce1-5b3f-a0e4-a1fefa56bd9d",
+      "name": "Eksisterende plan 3",
+      "description": "",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{}",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "5855a71c-bb14-50e6-95c4-d89b2ff8cfa2",
+      "order": 1,
+      "characteristics": [],
+      "tags": [],
+      "paths": {
+        "/": []
+      },
+      "comment_required": true,
+      "flows": [
+        {
+          "id": "d28f1476-4e1e-5eab-8ec9-9376836e6cd8",
+          "name": "",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Cache",
+              "description": "",
+              "enabled": true,
+              "policy": "cache",
+              "configuration": {
+                "timeToLiveSeconds": 600,
+                "cacheName": "token-cache",
+                "methods": [
+                  "GET",
+                  "OPTIONS",
+                  "HEAD"
+                ],
+                "scope": "APPLICATION",
+                "key": "{#request.headers['scope']}"
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "id": "5855a71c-bb14-50e6-95c4-d89b2ff8cfa2",
+  "path_mappings": [],
+  "proxy": {
+    "virtual_hosts": [
+      {
+        "path": "/test/maskinporten/"
+      }
+    ],
+    "strip_context_path": false,
+    "preserve_host": false,
+    "logging": {
+      "mode": "CLIENT_PROXY",
+      "content": "HEADERS_PAYLOADS",
+      "scope": "REQUEST_RESPONSE",
+      "condition": "{#request.timestamp <= 1707754817127l}"
+    },
+    "groups": [
+      {
+        "name": "DEFAULT",
+        "endpoints": [
+          {
+            "name": "TEST",
+            "target": "https://test.maskinporten.no/token",
+            "weight": 1,
+            "backup": false,
+            "status": "UP",
+            "type": "HTTP",
+            "inherit": true,
+            "proxy": null,
+            "http": null,
+            "ssl": null,
+            "healthcheck": {
+              "enabled": false,
+              "inherit": true
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "services": {
+          "discovery": {
+            "enabled": false
+          }
+        },
+        "proxy": {
+          "enabled": false,
+          "useSystemProxy": false,
+          "host": "null",
+          "port": 0,
+          "type": "HTTP"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 10000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "followRedirects": false,
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        },
+        "ssl": {
+          "trustAll": false,
+          "hostnameVerifier": false
+        }
+      }
+    ]
+  },
+  "response_templates": {},
+  "disable_membership_notifications": false
+}

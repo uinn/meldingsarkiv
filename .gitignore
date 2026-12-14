@@ -1,0 +1,16 @@
+.env
+*.sqlite3
+/vendor
+pki/*.pem
+pki/*.key
+/.phpunit.result.cache
+
+# Original Gravitee export: contains API keys in plain text
+docs/NAV-Inntektsmeldinger-1-0.json
+.env.maskinporten
+__pycache__/
+
+# dompdf font cache
+/var/
+.DS_Store
+reference/

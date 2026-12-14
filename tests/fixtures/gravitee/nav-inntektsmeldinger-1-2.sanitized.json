@@ -1,0 +1,1466 @@
+{
+  "name": "NAV Inntektsmeldinger",
+  "crossId": "36abf290-634e-568c-a5bb-55dde50b1358",
+  "version": "1.2",
+  "execution_mode": "v4-emulation-engine",
+  "description": "Lesetilgang til NAVs LPS-API-er for sykepenger, foreldrepenger/svangerskapspenger og k9",
+  "visibility": "PUBLIC",
+  "picture": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAFqmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDUgNzkuMTYzNDk5LCAyMDE4LzA4LzEzLTE2OjQwOjIyICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjE5MDQtMDEtMDFUMDE6MDArMDE6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDE5LTA5LTE5VDEyOjI4OjA2KzAyOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDE5LTA5LTE5VDEyOjI4OjA2KzAyOjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmRhNzMyZTc2LWUwMTMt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DvBbzFB/g+VaREJPAUCiYjxmNOBLmFAgkvFH4L8xTaWaelokRwoAEjV1wKWYGdtOtFuKWJQGHgX+B7gP6LFbjkj0KABIVCWAszFBYCYw3G45EpAm4G7gd8Aqy7WIRJoCgBSDSZhJha7ENA9K8XkFs0DPUsxqfSJSIAUAKSY1mFGBzGQvNXbLkQJtBh4EFgNPY1aYFBGPKABIsToA+BxwEWYRIs16GQ2dmIP9UuB+dBufiG8UAKTYJYBjMEHgfOBIFAbCpht4CViOaeh722o1IjGhACBxUgpMxSxENBuYDJRbrSi+2oCXMQf8FcCf7ZYjEj8KABJXDnA0ZmniWcCxwCibBcXAR8ALmOv6z6IzfRGrFABEjH2A4zDLxJ6IuVRQYrWi6NuBWYHvGeD3wGo0Q59IaCgAiHxaCXAIcAIwA9NDcATmEoLs2Q7gVcyB/inMrXvv2ixIRPZMAUAku3LMCMGxmFGCo4ApmEsGSYt12dSD6dD/I+ag/xLwJ8wwf9piXSKSIwUAkfzUYSYdmoKZiOhIzKjBSIpv/oFtwBbgTWAN8DrmYL8e08wnIhGkACDinTJgAnAQsH//4yDMnASjgFpMOHBsFbgHKaCl/7EFeA8zdL8WeL//z1uAPkv1iYgPFABEglELjO5/jMKsbjgOGNv/GIVZz2BY/6MSc+mhDNN7kGtDYi9meL4X6MJMrNPR/2gHtmIO5luBTf2PRkxz3tb+54lIDDiu69quQURERAKmGdFERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIYUAERERGJIAUBERCSGFABERERiSAFAREQkhhQAREREYkgBQEREJIb+f7uj2x3GC9eLAAAAAElFTkSuQmCC",
+  "flows": [
+    {
+      "id": "7fd977bc-d0bb-528b-befe-7d6b37f15f3d",
+      "name": "sykepenger",
+      "path-operator": {
+        "path": "/sykepenger/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "Valider X-Org-Nr",
+          "policy": "policy-request-validation",
+          "enabled": true,
+          "description": "Orgnr må være ett av institusjonens orgnr for dette miljøet",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "403",
+            "rules": [
+              {
+                "input": "{#request.headers['X-Org-Nr'] != null && #request.headers['X-Org-Nr'].size() == 1 && #request.headers['X-Org-Nr'][0].matches('^[0-9]+$') && (',' + #properties['inntektsmelding_orgnr_prod'] + ',').contains(',' + #request.headers['X-Org-Nr'][0] + ',')}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "X-Org-Nr mangler eller er ikke tillatt"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Maskinporten-scope",
+          "policy": "policy-assign-attributes",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "attributes": [
+              {
+                "name": "mp_scope",
+                "value": "nav:helseytelser/sykepenger"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Hent Maskinporten-token",
+          "policy": "policy-http-callout",
+          "enabled": true,
+          "description": "Token fra /maskinporten, planen «NAV inntektsmelding plan»: den setter klient-ID og systembruker-claimet.",
+          "configuration": {
+            "method": "GET",
+            "url": "https://gw-INSTITUSJON.intark.uh-it.no/maskinporten",
+            "headers": [
+              {
+                "name": "X-Gravitee-Api-Key",
+                "value": "{#properties['maskinporten_prod_api_token']}"
+              },
+              {
+                "name": "scope",
+                "value": "{#context.attributes['mp_scope']}"
+              }
+            ],
+            "variables": [
+              {
+                "name": "token",
+                "value": "{#jsonPath(#calloutResponse.content, '$.access_token')}",
+                "evaluateAsString": true
+              }
+            ],
+            "fireAndForget": false,
+            "scope": "REQUEST",
+            "exitOnError": true,
+            "errorCondition": "{#calloutResponse.status >= 400 and #calloutResponse.status <= 599}",
+            "errorStatusCode": "502",
+            "errorContent": "Kunne ikke hente Maskinporten-token"
+          }
+        },
+        {
+          "name": "Bearer-token mot NAV",
+          "policy": "transform-headers",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "addHeaders": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {#context.attributes['token']}"
+              }
+            ],
+            "removeHeaders": [
+              "X-Org-Nr",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        },
+        {
+          "name": "Ruting",
+          "policy": "dynamic-routing",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "rules": [
+              {
+                "pattern": "^\\/sykepenger\\/(.*)$",
+                "url": "{#endpoints['sykepenger-prod']}/{#group[0]}"
+              }
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    },
+    {
+      "id": "34e53799-dcce-5efe-b038-109689c66ee3",
+      "name": "fp",
+      "path-operator": {
+        "path": "/fp/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "Valider X-Org-Nr",
+          "policy": "policy-request-validation",
+          "enabled": true,
+          "description": "Orgnr må være ett av institusjonens orgnr for dette miljøet",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "403",
+            "rules": [
+              {
+                "input": "{#request.headers['X-Org-Nr'] != null && #request.headers['X-Org-Nr'].size() == 1 && #request.headers['X-Org-Nr'][0].matches('^[0-9]+$') && (',' + #properties['inntektsmelding_orgnr_prod'] + ',').contains(',' + #request.headers['X-Org-Nr'][0] + ',')}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "X-Org-Nr mangler eller er ikke tillatt"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Maskinporten-scope",
+          "policy": "policy-assign-attributes",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "attributes": [
+              {
+                "name": "mp_scope",
+                "value": "nav:inntektsmelding/foreldrepenger"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Hent Maskinporten-token",
+          "policy": "policy-http-callout",
+          "enabled": true,
+          "description": "Token fra /maskinporten, planen «NAV inntektsmelding plan»: den setter klient-ID og systembruker-claimet.",
+          "configuration": {
+            "method": "GET",
+            "url": "https://gw-INSTITUSJON.intark.uh-it.no/maskinporten",
+            "headers": [
+              {
+                "name": "X-Gravitee-Api-Key",
+                "value": "{#properties['maskinporten_prod_api_token']}"
+              },
+              {
+                "name": "scope",
+                "value": "{#context.attributes['mp_scope']}"
+              }
+            ],
+            "variables": [
+              {
+                "name": "token",
+                "value": "{#jsonPath(#calloutResponse.content, '$.access_token')}",
+                "evaluateAsString": true
+              }
+            ],
+            "fireAndForget": false,
+            "scope": "REQUEST",
+            "exitOnError": true,
+            "errorCondition": "{#calloutResponse.status >= 400 and #calloutResponse.status <= 599}",
+            "errorStatusCode": "502",
+            "errorContent": "Kunne ikke hente Maskinporten-token"
+          }
+        },
+        {
+          "name": "Bearer-token mot NAV",
+          "policy": "transform-headers",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "addHeaders": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {#context.attributes['token']}"
+              }
+            ],
+            "removeHeaders": [
+              "X-Org-Nr",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        },
+        {
+          "name": "Ruting",
+          "policy": "dynamic-routing",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "rules": [
+              {
+                "pattern": "^\\/fp\\/(.*)$",
+                "url": "{#endpoints['fp-prod']}/{#group[0]}"
+              }
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    },
+    {
+      "id": "1689af09-a145-5630-8470-73a3ba0b2aa5",
+      "name": "k9",
+      "path-operator": {
+        "path": "/k9/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "Valider X-Org-Nr",
+          "policy": "policy-request-validation",
+          "enabled": true,
+          "description": "Orgnr må være ett av institusjonens orgnr for dette miljøet",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "403",
+            "rules": [
+              {
+                "input": "{#request.headers['X-Org-Nr'] != null && #request.headers['X-Org-Nr'].size() == 1 && #request.headers['X-Org-Nr'][0].matches('^[0-9]+$') && (',' + #properties['inntektsmelding_orgnr_prod'] + ',').contains(',' + #request.headers['X-Org-Nr'][0] + ',')}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "X-Org-Nr mangler eller er ikke tillatt"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Maskinporten-scope",
+          "policy": "policy-assign-attributes",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "attributes": [
+              {
+                "name": "mp_scope",
+                "value": "nav:inntektsmelding/sif"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Hent Maskinporten-token",
+          "policy": "policy-http-callout",
+          "enabled": true,
+          "description": "Token fra /maskinporten, planen «NAV inntektsmelding plan»: den setter klient-ID og systembruker-claimet.",
+          "configuration": {
+            "method": "GET",
+            "url": "https://gw-INSTITUSJON.intark.uh-it.no/maskinporten",
+            "headers": [
+              {
+                "name": "X-Gravitee-Api-Key",
+                "value": "{#properties['maskinporten_prod_api_token']}"
+              },
+              {
+                "name": "scope",
+                "value": "{#context.attributes['mp_scope']}"
+              }
+            ],
+            "variables": [
+              {
+                "name": "token",
+                "value": "{#jsonPath(#calloutResponse.content, '$.access_token')}",
+                "evaluateAsString": true
+              }
+            ],
+            "fireAndForget": false,
+            "scope": "REQUEST",
+            "exitOnError": true,
+            "errorCondition": "{#calloutResponse.status >= 400 and #calloutResponse.status <= 599}",
+            "errorStatusCode": "502",
+            "errorContent": "Kunne ikke hente Maskinporten-token"
+          }
+        },
+        {
+          "name": "Bearer-token mot NAV",
+          "policy": "transform-headers",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "addHeaders": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {#context.attributes['token']}"
+              }
+            ],
+            "removeHeaders": [
+              "X-Org-Nr",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        },
+        {
+          "name": "Ruting",
+          "policy": "dynamic-routing",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "rules": [
+              {
+                "pattern": "^\\/k9\\/(.*)$",
+                "url": "{#endpoints['k9-prod']}/{#group[0]}"
+              }
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    },
+    {
+      "id": "e4c71fde-6147-5fdd-ac5e-7dcf9a9efe2a",
+      "name": "test/sykepenger",
+      "path-operator": {
+        "path": "/test/sykepenger/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "Valider X-Org-Nr",
+          "policy": "policy-request-validation",
+          "enabled": true,
+          "description": "Orgnr må være ett av institusjonens orgnr for dette miljøet",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "403",
+            "rules": [
+              {
+                "input": "{#request.headers['X-Org-Nr'] != null && #request.headers['X-Org-Nr'].size() == 1 && #request.headers['X-Org-Nr'][0].matches('^[0-9]+$') && (',' + #properties['inntektsmelding_orgnr_test'] + ',').contains(',' + #request.headers['X-Org-Nr'][0] + ',')}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "X-Org-Nr mangler eller er ikke tillatt"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Maskinporten-scope",
+          "policy": "policy-assign-attributes",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "attributes": [
+              {
+                "name": "mp_scope",
+                "value": "nav:helseytelser/sykepenger"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Hent Maskinporten-token",
+          "policy": "policy-http-callout",
+          "enabled": true,
+          "description": "Token fra /maskinporten, planen «NAV inntektsmelding plan»: den setter klient-ID og systembruker-claimet.",
+          "configuration": {
+            "method": "GET",
+            "url": "https://gw-INSTITUSJON.intark.uh-it.no/test/maskinporten",
+            "headers": [
+              {
+                "name": "X-Gravitee-Api-Key",
+                "value": "{#properties['maskinporten_test_api_token']}"
+              },
+              {
+                "name": "scope",
+                "value": "{#context.attributes['mp_scope']}"
+              }
+            ],
+            "variables": [
+              {
+                "name": "token",
+                "value": "{#jsonPath(#calloutResponse.content, '$.access_token')}",
+                "evaluateAsString": true
+              }
+            ],
+            "fireAndForget": false,
+            "scope": "REQUEST",
+            "exitOnError": true,
+            "errorCondition": "{#calloutResponse.status >= 400 and #calloutResponse.status <= 599}",
+            "errorStatusCode": "502",
+            "errorContent": "Kunne ikke hente Maskinporten-token"
+          }
+        },
+        {
+          "name": "Bearer-token mot NAV",
+          "policy": "transform-headers",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "addHeaders": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {#context.attributes['token']}"
+              }
+            ],
+            "removeHeaders": [
+              "X-Org-Nr",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        },
+        {
+          "name": "Ruting",
+          "policy": "dynamic-routing",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "rules": [
+              {
+                "pattern": "^\\/test\\/sykepenger\\/(.*)$",
+                "url": "{#endpoints['sykepenger-test']}/{#group[0]}"
+              }
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    },
+    {
+      "id": "08fa3cf1-f018-5a60-bd9a-5d46b959c287",
+      "name": "test/fp",
+      "path-operator": {
+        "path": "/test/fp/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "Valider X-Org-Nr",
+          "policy": "policy-request-validation",
+          "enabled": true,
+          "description": "Orgnr må være ett av institusjonens orgnr for dette miljøet",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "403",
+            "rules": [
+              {
+                "input": "{#request.headers['X-Org-Nr'] != null && #request.headers['X-Org-Nr'].size() == 1 && #request.headers['X-Org-Nr'][0].matches('^[0-9]+$') && (',' + #properties['inntektsmelding_orgnr_test'] + ',').contains(',' + #request.headers['X-Org-Nr'][0] + ',')}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "X-Org-Nr mangler eller er ikke tillatt"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Maskinporten-scope",
+          "policy": "policy-assign-attributes",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "attributes": [
+              {
+                "name": "mp_scope",
+                "value": "nav:inntektsmelding/foreldrepenger"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Hent Maskinporten-token",
+          "policy": "policy-http-callout",
+          "enabled": true,
+          "description": "Token fra /maskinporten, planen «NAV inntektsmelding plan»: den setter klient-ID og systembruker-claimet.",
+          "configuration": {
+            "method": "GET",
+            "url": "https://gw-INSTITUSJON.intark.uh-it.no/test/maskinporten",
+            "headers": [
+              {
+                "name": "X-Gravitee-Api-Key",
+                "value": "{#properties['maskinporten_test_api_token']}"
+              },
+              {
+                "name": "scope",
+                "value": "{#context.attributes['mp_scope']}"
+              }
+            ],
+            "variables": [
+              {
+                "name": "token",
+                "value": "{#jsonPath(#calloutResponse.content, '$.access_token')}",
+                "evaluateAsString": true
+              }
+            ],
+            "fireAndForget": false,
+            "scope": "REQUEST",
+            "exitOnError": true,
+            "errorCondition": "{#calloutResponse.status >= 400 and #calloutResponse.status <= 599}",
+            "errorStatusCode": "502",
+            "errorContent": "Kunne ikke hente Maskinporten-token"
+          }
+        },
+        {
+          "name": "Bearer-token mot NAV",
+          "policy": "transform-headers",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "addHeaders": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {#context.attributes['token']}"
+              }
+            ],
+            "removeHeaders": [
+              "X-Org-Nr",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        },
+        {
+          "name": "Ruting",
+          "policy": "dynamic-routing",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "rules": [
+              {
+                "pattern": "^\\/test\\/fp\\/(.*)$",
+                "url": "{#endpoints['fp-test']}/{#group[0]}"
+              }
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    },
+    {
+      "id": "30316a1e-8190-5606-b390-dc3043947239",
+      "name": "test/k9",
+      "path-operator": {
+        "path": "/test/k9/",
+        "operator": "STARTS_WITH"
+      },
+      "condition": "",
+      "consumers": [],
+      "methods": [],
+      "pre": [
+        {
+          "name": "Valider X-Org-Nr",
+          "policy": "policy-request-validation",
+          "enabled": true,
+          "description": "Orgnr må være ett av institusjonens orgnr for dette miljøet",
+          "configuration": {
+            "scope": "REQUEST",
+            "status": "403",
+            "rules": [
+              {
+                "input": "{#request.headers['X-Org-Nr'] != null && #request.headers['X-Org-Nr'].size() == 1 && #request.headers['X-Org-Nr'][0].matches('^[0-9]+$') && (',' + #properties['inntektsmelding_orgnr_test'] + ',').contains(',' + #request.headers['X-Org-Nr'][0] + ',')}",
+                "isRequired": true,
+                "constraint": {
+                  "type": "PATTERN",
+                  "parameters": [
+                    "^true$"
+                  ],
+                  "message": "X-Org-Nr mangler eller er ikke tillatt"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Maskinporten-scope",
+          "policy": "policy-assign-attributes",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "attributes": [
+              {
+                "name": "mp_scope",
+                "value": "nav:inntektsmelding/sif"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Hent Maskinporten-token",
+          "policy": "policy-http-callout",
+          "enabled": true,
+          "description": "Token fra /maskinporten, planen «NAV inntektsmelding plan»: den setter klient-ID og systembruker-claimet.",
+          "configuration": {
+            "method": "GET",
+            "url": "https://gw-INSTITUSJON.intark.uh-it.no/test/maskinporten",
+            "headers": [
+              {
+                "name": "X-Gravitee-Api-Key",
+                "value": "{#properties['maskinporten_test_api_token']}"
+              },
+              {
+                "name": "scope",
+                "value": "{#context.attributes['mp_scope']}"
+              }
+            ],
+            "variables": [
+              {
+                "name": "token",
+                "value": "{#jsonPath(#calloutResponse.content, '$.access_token')}",
+                "evaluateAsString": true
+              }
+            ],
+            "fireAndForget": false,
+            "scope": "REQUEST",
+            "exitOnError": true,
+            "errorCondition": "{#calloutResponse.status >= 400 and #calloutResponse.status <= 599}",
+            "errorStatusCode": "502",
+            "errorContent": "Kunne ikke hente Maskinporten-token"
+          }
+        },
+        {
+          "name": "Bearer-token mot NAV",
+          "policy": "transform-headers",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "scope": "REQUEST",
+            "addHeaders": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {#context.attributes['token']}"
+              }
+            ],
+            "removeHeaders": [
+              "X-Org-Nr",
+              "X-Gravitee-Api-Key"
+            ]
+          }
+        },
+        {
+          "name": "Ruting",
+          "policy": "dynamic-routing",
+          "enabled": true,
+          "description": "",
+          "configuration": {
+            "rules": [
+              {
+                "pattern": "^\\/test\\/k9\\/(.*)$",
+                "url": "{#endpoints['k9-test']}/{#group[0]}"
+              }
+            ]
+          }
+        }
+      ],
+      "post": [],
+      "enabled": true
+    }
+  ],
+  "gravitee": "2.0.0",
+  "flow_mode": "BEST_MATCH",
+  "resources": [],
+  "properties": [
+    {
+      "key": "maskinporten_prod_api_token",
+      "value": "SETT_INN",
+      "encrypted": false,
+      "encryptable": true
+    },
+    {
+      "key": "maskinporten_test_api_token",
+      "value": "SETT_INN",
+      "encrypted": false,
+      "encryptable": true
+    },
+    {
+      "key": "inntektsmelding_orgnr_prod",
+      "value": "SETT_INN_KOMMASEPARERT",
+      "encrypted": false
+    },
+    {
+      "key": "inntektsmelding_orgnr_test",
+      "value": "SETT_INN_KOMMASEPARERT",
+      "encrypted": false
+    }
+  ],
+  "categories": [
+    "administrasjon",
+    "produksjon"
+  ],
+  "labels": [
+    "NAV"
+  ],
+  "pages": [
+    {
+      "id": "b6d6d0af-4bbc-54de-a7ca-9b75b36a3f18",
+      "crossId": "0bfed2ad-0ef6-5482-8f2e-ca1e7923468a",
+      "hrid": "852eb80b-b107-5355-9a28-e3e55e2c9a00",
+      "name": "Aside",
+      "type": "SYSTEM_FOLDER",
+      "order": 0,
+      "lastContributor": "1ab84bd7-77b1-595a-b51e-2bae2edad390",
+      "published": true,
+      "visibility": "PUBLIC",
+      "contentType": "application/json",
+      "homepage": false,
+      "parentPath": "",
+      "excludedAccessControls": false,
+      "accessControls": [],
+      "api": "bbb6e2d7-c69f-533a-90b2-c805878ed3ee",
+      "attached_media": []
+    },
+    {
+      "id": "556b32dc-c69f-54ed-988a-0c751459654f",
+      "crossId": "2272aa0c-1265-5908-9b36-2e82ea1a19e0",
+      "name": "Swagger",
+      "type": "SWAGGER",
+      "content": "openapi: 3.1.1\ninfo:\n  title: Sykepenger API\n  version: 1.0.0\n  description: API for sykmelding, sykepengesøknad og inntektsmelding for sykepenger\npaths:\n  /v1/sykepengesoeknader:\n    post:\n      tags:\n      - Sykepengesøknad\n      summary: Hent sykepengesøknader\n      description: Filtrer søknader på orgnr (underenhet), fnr og/eller dato søknaden\n        ble mottatt av NAV.\n      requestBody:\n        content:\n          application/json:\n            schema:\n              $ref: \"#/components/schemas/SykepengesoeknadFilter\"\n        required: true\n      responses:\n        \"200\":\n          description: Liste med sykepengesøknader.\n          headers:\n            X-Warning-limit-reached:\n              description: Settes dersom resultatet av en spørring overskrider max\n                antall entiteter (1000)\n              required: false\n              deprecated: false\n              schema:\n                type: integer\n              example: 1000\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  $ref: \"#/components/schemas/Sykepengesoeknad\"\n        \"400\":\n          description: Ugyldig forespørsel.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Søknader er ikke eksponert for virksomheten.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/sykepengesoeknad/{soeknadId}/pdf:\n    get:\n      tags:\n      - Sykepengesøknad\n      summary: Hent sykepengesøknad som PDF\n      description: Hent sykepengesøknad som PDF med soeknadId.\n      parameters:\n      - name: soeknadId\n        in: path\n        description: Søknad-ID (UUID).\n        required: true\n        schema:\n          type: string\n          format: uuid\n      responses:\n        \"200\":\n          description: PDF-fil med sykepengesøknad.\n          content:\n            application/pdf:\n              schema:\n                type: string\n                format: binary\n        \"400\":\n          description: Ugyldig soeknadId.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Søknader er ikke eksponert for virksomheten.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"404\":\n          description: Søknad ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/sykepengesoeknad/{soeknadId}:\n    get:\n      tags:\n      - Sykepengesøknad\n      summary: Hent sykepengesøknad\n      description: Hent sykepengesøknad med soeknadId.\n      parameters:\n      - name: soeknadId\n        in: path\n        description: Søknad-ID (UUID).\n        required: true\n        schema:\n          type: string\n          format: uuid\n      responses:\n        \"200\":\n          description: Sykepengesøknad funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/Sykepengesoeknad\"\n        \"400\":\n          description: Ugyldig soeknadId.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Søknader er ikke eksponert for virksomheten.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"404\":\n          description: Søknad ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/sykmeldinger:\n    post:\n      tags:\n      - Sykmelding\n      summary: Hent sykmeldinger\n      description: Filtrer sykmeldinger på orgnr (underenhet), fnr og/eller dato sykmeldingen\n        ble mottatt av NAV.\n      requestBody:\n        content:\n          application/json:\n            schema:\n              $ref: \"#/components/schemas/SykmeldingFilter\"\n        required: true\n      responses:\n        \"200\":\n          description: Liste med sykmeldinger.\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  $ref: \"#/components/schemas/Sykmelding\"\n        \"400\":\n          description: Ugyldig forespørsel.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Sykmeldinger er ikke eksponert for virksomheten.\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/sykmelding/{sykmeldingId}/pdf:\n    get:\n      tags:\n      - Sykmelding\n      summary: Hent sykmelding som PDF\n      description: Henter sykmelding som PDF med sykmeldingId.\n      parameters:\n      - name: sykmeldingId\n        in: path\n        description: Sykmelding-ID (UUID).\n        required: true\n        schema:\n          type: string\n          format: uuid\n      responses:\n        \"200\":\n          description: PDF-fil med sykmelding.\n          content:\n            application/pdf:\n              schema:\n                type: string\n                format: binary\n        \"400\":\n          description: Ugyldig sykmeldingId.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Sykmeldinger er ikke eksponert for virksomheten.\n        \"404\":\n          description: Sykmelding ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/sykmelding/{sykmeldingId}:\n    get:\n      tags:\n      - Sykmelding\n      summary: Hent sykmelding\n      description: Henter sykmelding med sykmeldingId.\n      parameters:\n      - name: sykmeldingId\n        in: path\n        description: Sykmelding-ID (UUID).\n        required: true\n        schema:\n          type: string\n          format: uuid\n      responses:\n        \"200\":\n          description: Sykmelding funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/Sykmelding\"\n        \"400\":\n          description: Ugyldig sykmeldingId.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Sykmeldinger er ikke eksponert for virksomheten.\n        \"404\":\n          description: Sykmelding ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/forespoersler:\n    post:\n      tags:\n      - Forespørsel om inntektsmelding\n      summary: Hent forespørsler\n      description: Filtrer forespørsler om inntektsmelding på orgnr (underenhet),\n        fnr, navReferanseId, status og/eller dato forespørselen ble opprettet av NAV.\n      requestBody:\n        content:\n          application/json:\n            schema:\n              $ref: \"#/components/schemas/ForespoerselFilter\"\n        required: true\n      responses:\n        \"200\":\n          description: Liste med forespørsler.\n          headers:\n            X-Warning-limit-reached:\n              description: Settes dersom resultatet av en spørring overskrider max\n                antall entiteter (1000)\n              required: false\n              deprecated: false\n              schema:\n                type: integer\n              example: 1000\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  $ref: \"#/components/schemas/ForespoerselResponse\"\n        \"400\":\n          description: Ugyldig forespørsel.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Forespørsler er ikke eksponert for virksomheten.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/forespoersel/{navReferanseId}:\n    get:\n      tags:\n      - Forespørsel om inntektsmelding\n      summary: Hent forespørsel\n      description: Hent forespørsel med navReferanseId.\n      parameters:\n      - name: navReferanseId\n        in: path\n        description: NAV referanse-ID (UUID).\n        required: true\n        schema:\n          type: string\n          format: uuid\n      responses:\n        \"200\":\n          description: Forespørsel funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ForespoerselResponse\"\n        \"400\":\n          description: Ugyldig navReferanseId.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Forespørsler er ikke eksponert for virksomheten.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"404\":\n          description: Forespørsel ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/inntekt:\n    get:\n      tags:\n      - Inntekt\n      summary: Hent inntekt\n      description: Henter inntekter for de siste tre månedene og beregnet gjennomsnittsinntekt.\n      parameters:\n      - name: navReferanseId\n        in: query\n        description: NAV referanse-ID (UUID).\n        required: true\n        schema:\n          type: string\n      - name: inntektsdato\n        in: query\n        description: Inntektsdato på format yyyy-MM-dd.\n        required: true\n        schema:\n          type: string\n        example: 2024-04-15\n      responses:\n        \"200\":\n          description: Inntekt med gjennomsnitt.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/InntektMedGjennomsnittResponse\"\n        \"400\":\n          description: Ugyldig navReferanseId eller inntektsdato.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"404\":\n          description: Forespørsel ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/inntektsmeldinger:\n    post:\n      tags:\n      - Inntektsmelding\n      summary: Hent inntektsmeldinger\n      description: Filtrer inntektsmeldinger på orgnr (underenhet), fnr, innsendingId,\n        navReferanseId, status og/eller dato inntektsmeldingen ble mottatt av NAV.\n      requestBody:\n        content:\n          application/json:\n            schema:\n              $ref: \"#/components/schemas/InntektsmeldingFilter\"\n        required: true\n      responses:\n        \"200\":\n          description: Liste med inntektsmeldinger.\n          headers:\n            X-Warning-limit-reached:\n              description: Settes dersom resultatet av en spørring overskrider max\n                antall entiteter (1000)\n              required: false\n              deprecated: false\n              schema:\n                type: integer\n              example: 1000\n          content:\n            application/json:\n              schema:\n                type: array\n                items:\n                  $ref: \"#/components/schemas/InntektsmeldingResponse\"\n        \"400\":\n          description: Ugyldig forespørsel.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Inntektsmeldinger er ikke eksponert for virksomheten.\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/inntektsmelding/{innsendingId}:\n    get:\n      tags:\n      - Inntektsmelding\n      summary: Hent inntektsmelding\n      description: Hent inntektsmelding med id.\n      parameters:\n      - name: innsendingId\n        in: path\n        description: Innsending-ID (UUID).\n        required: true\n        schema:\n          type: string\n      responses:\n        \"200\":\n          description: Inntektsmelding funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/InntektsmeldingResponse\"\n        \"400\":\n          description: Ugyldig innsendingId.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Inntektsmeldinger er ikke eksponert for virksomheten.\n        \"404\":\n          description: Inntektsmelding ikke funnet.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\n  /v1/inntektsmelding:\n    post:\n      tags:\n      - Inntektsmelding\n      summary: Send inn inntektsmelding\n      description: Send inn inntektsmelding.\n      requestBody:\n        content:\n          application/json:\n            schema:\n              $ref: \"#/components/schemas/InntektsmeldingRequest\"\n        required: true\n      responses:\n        \"201\":\n          description: Inntektsmelding mottatt.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/InnsendingResponse\"\n        \"400\":\n          description: Ugyldig inntektsmelding.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"401\":\n          description: Mangler tilgang til ressurs.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"403\":\n          description: Inntektsmeldinger er ikke eksponert for virksomheten.\n        \"409\":\n          description: Duplikat innsending.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n        \"500\":\n          description: Uventet feil.\n          content:\n            application/json:\n              schema:\n                $ref: \"#/components/schemas/ErrorResponse\"\n      security:\n      - systembruker-config: []\nwebhooks: {}\ncomponents:\n  schemas:\n    SykepengesoeknadFilter:\n      type: object\n      title: SykepengesoeknadFilter\n      required:\n      - orgnr\n      properties:\n        orgnr:\n          type: string\n        fnr:\n          type:\n          - string\n          - \"null\"\n        fom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        tom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        fraLoepenr:\n          type:\n          - integer\n          - \"null\"\n    SykepengesoeknadArbeidsgiver:\n      type: object\n      title: SykepengesoeknadArbeidsgiver\n      required:\n      - navn\n      - orgnr\n      properties:\n        navn:\n          type: string\n        orgnr:\n          type: string\n    Soeknadsperiode:\n      type: object\n      title: Soeknadsperiode\n      required:\n      - fom\n      - tom\n      - sykmeldingsgrad\n      properties:\n        fom:\n          type: string\n          format: date\n        tom:\n          type: string\n          format: date\n        sykmeldingsgrad:\n          type: integer\n        faktiskGrad:\n          type:\n          - integer\n          - \"null\"\n        avtaltTimer:\n          type:\n          - number\n          - \"null\"\n        faktiskTimer:\n          type:\n          - number\n          - \"null\"\n        sykmeldingstype:\n          type:\n          - string\n          - \"null\"\n          enum:\n          - AKTIVITET_IKKE_MULIG\n          - GRADERT\n          - BEHANDLINGSDAGER\n          - AVVENTENDE\n          - REISETILSKUDD\n    Fravaer:\n      type: object\n      title: Fravaer\n      required:\n      - fom\n      - type\n      properties:\n        fom:\n          type: string\n          format: date\n        tom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        type:\n          type: string\n          enum:\n          - FERIE\n          - PERMISJON\n          - UTLANDSOPPHOLD\n    Sykepengesoeknad:\n      type: object\n      title: Sykepengesoeknad\n      required:\n      - loepenr\n      - soeknadId\n      - fnr\n      - type\n      - mottatTid\n      - arbeidsgiver\n      - soeknadsperioder\n      - behandlingsdager\n      - fravaer\n      properties:\n        loepenr:\n          type: integer\n        soeknadId:\n          type: string\n          format: uuid\n        fnr:\n          type: string\n        sykmeldingId:\n          type:\n          - string\n          - \"null\"\n          format: uuid\n        type:\n          type: string\n          enum:\n          - ARBEIDSTAKERE\n          - BEHANDLINGSDAGER\n          - GRADERT_REISETILSKUDD\n        fom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        tom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        arbeidGjenopptattDato:\n          type:\n          - string\n          - \"null\"\n          format: date\n        mottatTid:\n          type: string\n          format: date-time\n        arbeidsgiver:\n          $ref: \"#/components/schemas/SykepengesoeknadArbeidsgiver\"\n        soektUtenlandsopphold:\n          type:\n          - boolean\n          - \"null\"\n        korrigerer:\n          type:\n          - string\n          - \"null\"\n          format: uuid\n        soeknadsperioder:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Soeknadsperiode\"\n        behandlingsdager:\n          type: array\n          items:\n            type: string\n            format: date\n        fravaer:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Fravaer\"\n    ErrorResponse:\n      type: object\n      title: ErrorResponse\n      required:\n      - feilkode\n      - feilmelding\n      properties:\n        feilkode:\n          type: string\n        feilmelding:\n          type: string\n        referanseId:\n          type:\n          - string\n          - \"null\"\n          format: uuid\n    SykmeldingFilter:\n      type: object\n      title: SykmeldingFilter\n      required:\n      - orgnr\n      properties:\n        orgnr:\n          type: string\n        fnr:\n          type:\n          - string\n          - \"null\"\n        fom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        tom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        fraLoepenr:\n          type:\n          - integer\n          - \"null\"\n    Sykmeldt:\n      type: object\n      title: Sykmeldt\n      required:\n      - fnr\n      - navn\n      properties:\n        fnr:\n          type: string\n        navn:\n          type: string\n    Periode:\n      type: object\n      title: Periode\n      required:\n      - fom\n      - tom\n      properties:\n        fom:\n          type: string\n          format: date\n        tom:\n          type: string\n          format: date\n    GradertSykmelding:\n      type:\n      - object\n      - \"null\"\n      title: GradertSykmelding\n      description: Gradert sykmelding\n      required:\n      - sykmeldingsgrad\n      - harReisetilskudd\n      properties:\n        sykmeldingsgrad:\n          type: integer\n          description: Angitt sykemeldingsgrad\n        harReisetilskudd:\n          type: boolean\n          description: Reisetilskudd ved gradert sykmelding\n    AktivitetIkkeMulig:\n      type:\n      - object\n      - \"null\"\n      title: AktivitetIkkeMulig\n      description: Aktivitet ikke mulig\n      required:\n      - manglendeTilretteleggingPaaArbeidsplassen\n      properties:\n        manglendeTilretteleggingPaaArbeidsplassen:\n          type: boolean\n          description: Settes til true dersom arbeidsplassen mangler tilrettelegging\n        beskrivelse:\n          type:\n          - string\n          - \"null\"\n          description: Eventuell beskrivelse på hvorfor aktivitet ikke er mulig\n    Aktivitet:\n      type: object\n      title: Aktivitet\n      description: Om arbeidsrelatert aktivitet er mulig i perioden\n      required:\n      - harReisetilskudd\n      properties:\n        avventendeSykmelding:\n          type:\n          - string\n          - \"null\"\n        gradertSykmelding:\n          $ref: \"#/components/schemas/GradertSykmelding\"\n        aktivitetIkkeMulig:\n          $ref: \"#/components/schemas/AktivitetIkkeMulig\"\n        antallBehandlingsdagerUke:\n          type:\n          - integer\n          - \"null\"\n        harReisetilskudd:\n          type: boolean\n    SykmeldingPeriode:\n      type: object\n      title: SykmeldingPeriode\n      description: Sykmeldingsperiode\n      required:\n      - fom\n      - tom\n      - aktivitet\n      properties:\n        fom:\n          type: string\n          description: Sykmeldingsperiodens fra og med dato\n          format: date\n        tom:\n          type: string\n          description: Sykmeldingsperiodens til og med dato\n          format: date\n        aktivitet:\n          $ref: \"#/components/schemas/Aktivitet\"\n    Prognose:\n      type:\n      - object\n      - \"null\"\n      title: Prognose\n      required:\n      - erArbeidsfoerEtterEndtPeriode\n      properties:\n        erArbeidsfoerEtterEndtPeriode:\n          type: boolean\n          description: Arbeidsfør etter denne perioden?\n        beskrivHensynArbeidsplassen:\n          type:\n          - string\n          - \"null\"\n          description: 'Hvis arbeidsfør etter denne perioden: Beskriv eventuelle hensyn\n            som må tas på arbeidsplassen.'\n    Oppfoelging:\n      type: object\n      title: Oppfoelging\n      properties:\n        prognose:\n          $ref: \"#/components/schemas/Prognose\"\n        meldingTilArbeidsgiver:\n          type:\n          - string\n          - \"null\"\n          description: 'Øvrige kommentarer: kontakt mellom lege/arbeidsgiver - melding\n            fra behandler'\n        tiltakArbeidsplassen:\n          type:\n          - string\n          - \"null\"\n          description: Innspill til tiltak som kan bedre arbeidsevnen\n    Behandler:\n      type:\n      - object\n      - \"null\"\n      title: Behandler\n      required:\n      - navn\n      - tlf\n      properties:\n        navn:\n          type: string\n        tlf:\n          type: string\n    SykmeldingArbeidsgiver:\n      type: object\n      title: SykmeldingArbeidsgiver\n      required:\n      - orgnr\n      properties:\n        navn:\n          type:\n          - string\n          - \"null\"\n          description: Navn på arbeidsgiver slik det fremkommer av sykmeldingen. Dette\n            navnet fylles ut av lege.\n        orgnr:\n          type: string\n          description: Orgnr for underenheten i bedriften den sykmeldte er knyttet\n            til\n    Sykmelding:\n      type: object\n      title: Sykmelding\n      description: SykmeldingArbeidsgiver\n      required:\n      - loepenr\n      - sykmeldingId\n      - mottattAvNav\n      - sendtTilArbeidsgiver\n      - sykmeldt\n      - egenmeldingsdager\n      - sykmeldingPerioder\n      - oppfoelging\n      - kontaktMedPasient\n      - arbeidsgiver\n      properties:\n        loepenr:\n          type: integer\n        sykmeldingId:\n          type: string\n          format: uuid\n        mottattAvNav:\n          type: string\n          format: date-time\n        sendtTilArbeidsgiver:\n          type: string\n          format: date-time\n        sykmeldt:\n          $ref: \"#/components/schemas/Sykmeldt\"\n        egenmeldingsdager:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n        sykefravaerFom:\n          type:\n          - string\n          - \"null\"\n          description: Når startet syketilfellet\n          format: date\n        sykmeldingPerioder:\n          type: array\n          description: Sammenhengende, ikke overlappende perioder for denne sykmeldingen\n          items:\n            $ref: \"#/components/schemas/SykmeldingPeriode\"\n        oppfoelging:\n          $ref: \"#/components/schemas/Oppfoelging\"\n        kontaktMedPasient:\n          type: string\n          description: Ved å oppgi informasjonen nedenfor bekreftes at personen er\n            kjent eller har vist legitimasjon\n          format: date-time\n        behandler:\n          $ref: \"#/components/schemas/Behandler\"\n        arbeidsgiver:\n          $ref: \"#/components/schemas/SykmeldingArbeidsgiver\"\n    ForespoerselFilter:\n      type: object\n      title: ForespoerselFilter\n      required:\n      - orgnr\n      properties:\n        orgnr:\n          type: string\n        fnr:\n          type:\n          - string\n          - \"null\"\n        navReferanseId:\n          type:\n          - string\n          - \"null\"\n          format: uuid\n        status:\n          type:\n          - string\n          - \"null\"\n          enum:\n          - AKTIV\n          - BESVART\n          - FORKASTET\n        fom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        tom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        fraLoepenr:\n          type:\n          - integer\n          - \"null\"\n    ForespoerselResponse:\n      type: object\n      title: ForespoerselResponse\n      required:\n      - loepenr\n      - navReferanseId\n      - orgnr\n      - fnr\n      - status\n      - sykmeldingsperioder\n      - egenmeldingsperioder\n      - inntektsdato\n      - arbeidsgiverperiodePaakrevd\n      - inntektPaakrevd\n      - opprettetTid\n      properties:\n        loepenr:\n          type: integer\n        navReferanseId:\n          type: string\n          format: uuid\n        orgnr:\n          type: string\n        fnr:\n          type: string\n        status:\n          type: string\n          enum:\n          - AKTIV\n          - BESVART\n          - FORKASTET\n        sykmeldingsperioder:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n        egenmeldingsperioder:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n        inntektsdato:\n          type: string\n          format: date\n        arbeidsgiverperiodePaakrevd:\n          type: boolean\n        inntektPaakrevd:\n          type: boolean\n        opprettetTid:\n          type: string\n          format: date-time\n    InntektMedGjennomsnittResponse:\n      type: object\n      title: InntektMedGjennomsnittResponse\n      required:\n      - inntektPerMaaned\n      properties:\n        inntektPerMaaned:\n          type: object\n          additionalProperties:\n            type:\n            - number\n            - \"null\"\n        gjennomsnittAvMaaneder:\n          type: number\n    InntektsmeldingFilter:\n      type: object\n      title: InntektsmeldingFilter\n      required:\n      - orgnr\n      properties:\n        orgnr:\n          type: string\n        innsendingId:\n          type:\n          - string\n          - \"null\"\n          format: uuid\n        fnr:\n          type:\n          - string\n          - \"null\"\n        navReferanseId:\n          type:\n          - string\n          - \"null\"\n          format: uuid\n        fom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        tom:\n          type:\n          - string\n          - \"null\"\n          format: date\n        status:\n          type:\n          - string\n          - \"null\"\n          enum:\n          - MOTTATT\n          - FEILET\n          - GODKJENT\n        fraLoepenr:\n          type:\n          - integer\n          - \"null\"\n    RedusertLoennIAgp:\n      type:\n      - object\n      - \"null\"\n      title: RedusertLoennIAgp\n      required:\n      - beloep\n      - begrunnelse\n      properties:\n        beloep:\n          type: number\n        begrunnelse:\n          type: string\n          enum:\n          - ArbeidOpphoert\n          - BeskjedGittForSent\n          - BetvilerArbeidsufoerhet\n          - FerieEllerAvspasering\n          - FiskerMedHyre\n          - FravaerUtenGyldigGrunn\n          - IkkeFravaer\n          - IkkeFullStillingsandel\n          - IkkeLoenn\n          - LovligFravaer\n          - ManglerOpptjening\n          - Permittering\n          - Saerregler\n          - StreikEllerLockout\n          - TidligereVirksomhet\n    Arbeidsgiverperiode:\n      type:\n      - object\n      - \"null\"\n      title: Arbeidsgiverperiode\n      required:\n      - perioder\n      properties:\n        perioder:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n        redusertLoennIAgp:\n          $ref: \"#/components/schemas/RedusertLoennIAgp\"\n    Bonus:\n      type: object\n      title: Bonus\n      properties: {}\n    Feilregistrert:\n      type: object\n      title: Feilregistrert\n      properties: {}\n    Ferie:\n      type: object\n      title: Ferie\n      required:\n      - ferier\n      properties:\n        ferier:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n    Ferietrekk:\n      type: object\n      title: Ferietrekk\n      properties: {}\n    NyStilling:\n      type: object\n      title: NyStilling\n      required:\n      - gjelderFra\n      properties:\n        gjelderFra:\n          type: string\n          format: date\n    NyStillingsprosent:\n      type: object\n      title: NyStillingsprosent\n      required:\n      - gjelderFra\n      properties:\n        gjelderFra:\n          type: string\n          format: date\n    Nyansatt:\n      type: object\n      title: Nyansatt\n      properties: {}\n    Permisjon:\n      type: object\n      title: Permisjon\n      required:\n      - permisjoner\n      properties:\n        permisjoner:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n    Permittering:\n      type: object\n      title: Permittering\n      required:\n      - permitteringer\n      properties:\n        permitteringer:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n    Sykefravaer:\n      type: object\n      title: Sykefravaer\n      required:\n      - sykefravaer\n      properties:\n        sykefravaer:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Periode\"\n    Tariffendring:\n      type: object\n      title: Tariffendring\n      required:\n      - gjelderFra\n      - bleKjent\n      properties:\n        gjelderFra:\n          type: string\n          format: date\n        bleKjent:\n          type: string\n          format: date\n    VarigLoennsendring:\n      type: object\n      title: VarigLoennsendring\n      required:\n      - gjelderFra\n      properties:\n        gjelderFra:\n          type: string\n          format: date\n    InntektEndringAarsak:\n      type: object\n      title: InntektEndringAarsak\n      oneOf:\n      - $ref: \"#/components/schemas/Bonus\"\n      - $ref: \"#/components/schemas/Feilregistrert\"\n      - $ref: \"#/components/schemas/Ferie\"\n      - $ref: \"#/components/schemas/Ferietrekk\"\n      - $ref: \"#/components/schemas/NyStilling\"\n      - $ref: \"#/components/schemas/NyStillingsprosent\"\n      - $ref: \"#/components/schemas/Nyansatt\"\n      - $ref: \"#/components/schemas/Permisjon\"\n      - $ref: \"#/components/schemas/Permittering\"\n      - $ref: \"#/components/schemas/Sykefravaer\"\n      - $ref: \"#/components/schemas/Tariffendring\"\n      - $ref: \"#/components/schemas/VarigLoennsendring\"\n      discriminator:\n        propertyName: aarsak\n        mapping:\n          Bonus: \"#/components/schemas/Bonus\"\n          Feilregistrert: \"#/components/schemas/Feilregistrert\"\n          Ferie: \"#/components/schemas/Ferie\"\n          Ferietrekk: \"#/components/schemas/Ferietrekk\"\n          NyStilling: \"#/components/schemas/NyStilling\"\n          NyStillingsprosent: \"#/components/schemas/NyStillingsprosent\"\n          Nyansatt: \"#/components/schemas/Nyansatt\"\n          Permisjon: \"#/components/schemas/Permisjon\"\n          Permittering: \"#/components/schemas/Permittering\"\n          Sykefravaer: \"#/components/schemas/Sykefravaer\"\n          Tariffendring: \"#/components/schemas/Tariffendring\"\n          VarigLoennsendring: \"#/components/schemas/VarigLoennsendring\"\n    Inntekt:\n      type:\n      - object\n      - \"null\"\n      title: Inntekt\n      required:\n      - beloep\n      - inntektsdato\n      - endringAarsaker\n      properties:\n        beloep:\n          type: number\n        inntektsdato:\n          type: string\n          format: date\n        endringAarsaker:\n          type: array\n          items:\n            $ref: \"#/components/schemas/InntektEndringAarsak\"\n    RefusjonEndring:\n      type: object\n      title: RefusjonEndring\n      required:\n      - beloep\n      - startdato\n      properties:\n        beloep:\n          type: number\n        startdato:\n          type: string\n          format: date\n    Refusjon:\n      type:\n      - object\n      - \"null\"\n      title: Refusjon\n      required:\n      - beloepPerMaaned\n      - endringer\n      properties:\n        beloepPerMaaned:\n          type: number\n        endringer:\n          type: array\n          items:\n            $ref: \"#/components/schemas/RefusjonEndring\"\n    Arbeidsforhold:\n      type: object\n      title: Arbeidsforhold\n      required:\n      - inkludertISykefravaer\n      - yrkesbeskrivelse\n      - stillingsprosent\n      - inntekt\n      properties:\n        inkludertISykefravaer:\n          type: boolean\n        yrkesbeskrivelse:\n          type: string\n        stillingsprosent:\n          type: number\n        inntekt:\n          type: number\n    FlereArbeidsforhold:\n      type:\n      - object\n      - \"null\"\n      title: FlereArbeidsforhold\n      required:\n      - harLikLoenn\n      - erSykmeldtFraAlle\n      - arbeidsforhold\n      properties:\n        harLikLoenn:\n          type: boolean\n        erSykmeldtFraAlle:\n          type: boolean\n        arbeidsforhold:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Arbeidsforhold\"\n    Naturalytelse:\n      type: object\n      title: Naturalytelse\n      required:\n      - naturalytelse\n      - verdiBeloep\n      - sluttdato\n      properties:\n        naturalytelse:\n          type: string\n          enum:\n          - AKSJERGRUNNFONDSBEVISTILUNDERKURS\n          - ANNET\n          - BEDRIFTSBARNEHAGEPLASS\n          - BESOEKSREISERHJEMMETANNET\n          - BIL\n          - BOLIG\n          - ELEKTRONISKKOMMUNIKASJON\n          - FRITRANSPORT\n          - INNBETALINGTILUTENLANDSKPENSJONSORDNING\n          - KOSTBESPARELSEIHJEMMET\n          - KOSTDAGER\n          - KOSTDOEGN\n          - LOSJI\n          - OPSJONER\n          - RENTEFORDELLAAN\n          - SKATTEPLIKTIGDELFORSIKRINGER\n          - TILSKUDDBARNEHAGEPLASS\n          - YRKEBILTJENESTLIGBEHOVKILOMETER\n          - YRKEBILTJENESTLIGBEHOVLISTEPRIS\n        verdiBeloep:\n          type: number\n        sluttdato:\n          type: string\n          format: date\n    InntektsmeldingArbeidsgiver:\n      type: object\n      title: InntektsmeldingArbeidsgiver\n      required:\n      - orgnr\n      - tlf\n      properties:\n        orgnr:\n          type: string\n        tlf:\n          type: string\n        kontaktinformasjon:\n          type: string\n    Avsender:\n      type: object\n      title: Avsender\n      required:\n      - systemNavn\n      - systemVersjon\n      properties:\n        systemNavn:\n          type: string\n        systemVersjon:\n          type: string\n    Valideringsfeil:\n      type:\n      - object\n      - \"null\"\n      title: Valideringsfeil\n      required:\n      - feilkode\n      properties:\n        feilkode:\n          type: string\n          enum:\n          - INNTEKT_AVVIKER_FRA_A_ORDNINGEN\n          - DUPLIKAT\n          - TEKNISK_FEIL\n        feilmelding:\n          type:\n          - string\n          - \"null\"\n    InntektsmeldingResponse:\n      type: object\n      title: InntektsmeldingResponse\n      required:\n      - loepenr\n      - id\n      - navReferanseId\n      - naturalytelser\n      - sykmeldtFnr\n      - aarsakInnsending\n      - typeInnsending\n      - innsendtTid\n      - versjon\n      - arbeidsgiver\n      - avsender\n      - status\n      properties:\n        loepenr:\n          type: integer\n        id:\n          type: string\n          format: uuid\n        navReferanseId:\n          type: string\n          format: uuid\n        agp:\n          $ref: \"#/components/schemas/Arbeidsgiverperiode\"\n        inntekt:\n          $ref: \"#/components/schemas/Inntekt\"\n        refusjon:\n          $ref: \"#/components/schemas/Refusjon\"\n        flereArbeidsforhold:\n          $ref: \"#/components/schemas/FlereArbeidsforhold\"\n        naturalytelser:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Naturalytelse\"\n        sykmeldtFnr:\n          type: string\n        aarsakInnsending:\n          type: string\n          enum:\n          - Ny\n          - Endring\n        typeInnsending:\n          type: string\n          enum:\n          - FORESPURT\n          - ARBEIDSGIVER_INITIERT\n          - FORESPURT_EKSTERN\n        innsendtTid:\n          type: string\n          format: date-time\n        versjon:\n          type: integer\n        arbeidsgiver:\n          $ref: \"#/components/schemas/InntektsmeldingArbeidsgiver\"\n        avsender:\n          $ref: \"#/components/schemas/Avsender\"\n        status:\n          type: string\n          enum:\n          - MOTTATT\n          - FEILET\n          - GODKJENT\n        valideringsfeil:\n          $ref: \"#/components/schemas/Valideringsfeil\"\n    InntektsmeldingRequest:\n      type: object\n      title: InntektsmeldingRequest\n      required:\n      - navReferanseId\n      - naturalytelser\n      - sykmeldtFnr\n      - aarsakInnsending\n      - arbeidsgiverTlf\n      - avsender\n      properties:\n        navReferanseId:\n          type: string\n          format: uuid\n        agp:\n          $ref: \"#/components/schemas/Arbeidsgiverperiode\"\n        inntekt:\n          $ref: \"#/components/schemas/Inntekt\"\n        refusjon:\n          $ref: \"#/components/schemas/Refusjon\"\n        naturalytelser:\n          type: array\n          items:\n            $ref: \"#/components/schemas/Naturalytelse\"\n        sykmeldtFnr:\n          type: string\n        aarsakInnsending:\n          type: string\n          enum:\n          - Ny\n          - Endring\n        kontaktinformasjon:\n          type: string\n        arbeidsgiverTlf:\n          type: string\n        avsender:\n          $ref: \"#/components/schemas/Avsender\"\n    InnsendingResponse:\n      type: object\n      title: InnsendingResponse\n      required:\n      - innsendingId\n      properties:\n        innsendingId:\n          type: string\n  securitySchemes:\n    systembruker-config:\n      scheme: bearer\n      description: HTTP Bearer Authentication\n      type: http\n",
+      "order": 1,
+      "lastContributor": "1ab84bd7-77b1-595a-b51e-2bae2edad390",
+      "published": false,
+      "visibility": "PUBLIC",
+      "contentType": "text/yaml",
+      "source": {
+        "type": "http-fetcher",
+        "configuration": {
+          "url": "https://sykepenger-api.ekstern.dev.nav.no/swagger/documentation.yaml",
+          "useSystemProxy": false,
+          "autoFetch": false
+        }
+      },
+      "configuration": {
+        "viewer": "Swagger"
+      },
+      "homepage": false,
+      "parentPath": "",
+      "excludedAccessControls": false,
+      "accessControls": [],
+      "api": "bbb6e2d7-c69f-533a-90b2-c805878ed3ee",
+      "attached_media": []
+    }
+  ],
+  "plans": [
+    {
+      "id": "e842d1e3-d5e4-5f5a-83ce-43c0aa6fcb51",
+      "definitionVersion": "2.0.0",
+      "crossId": "166f4e6e-3657-5a60-a666-24d1bf771ebe",
+      "hrid": "a3e63ac0-2d5a-5632-960d-cf3f0e4dfe73",
+      "name": "Lesetilgang",
+      "description": "Lesetilgang til inntektsmeldinger, forespørsler, sykmeldinger og søknader",
+      "validation": "MANUAL",
+      "security": "API_KEY",
+      "securityDefinition": "{ }",
+      "type": "API",
+      "status": "PUBLISHED",
+      "api": "bbb6e2d7-c69f-533a-90b2-c805878ed3ee",
+      "order": 1,
+      "characteristics": [],
+      "tags": [],
+      "paths": {},
+      "excluded_groups": [],
+      "comment_required": false,
+      "flows": [
+        {
+          "id": "4f8c8171-2754-57d5-99f8-f7730bcaafc9",
+          "name": "Tillatte kall",
+          "path-operator": {
+            "path": "/",
+            "operator": "STARTS_WITH"
+          },
+          "condition": "",
+          "consumers": [],
+          "methods": [],
+          "pre": [
+            {
+              "name": "Gyldig sti",
+              "policy": "policy-request-validation",
+              "enabled": true,
+              "description": "Bare bokstaver, sifre, '/', '-' og '_' i stien",
+              "configuration": {
+                "scope": "REQUEST",
+                "status": "400",
+                "rules": [
+                  {
+                    "input": "{#request.path}",
+                    "isRequired": true,
+                    "constraint": {
+                      "type": "PATTERN",
+                      "parameters": [
+                        "^[A-Za-z0-9/_-]+$"
+                      ],
+                      "message": "Ugyldig sti"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Resource Filtering",
+              "policy": "resource-filtering",
+              "enabled": true,
+              "description": "Bare kallene arkiveringsskriptet gjør. Alt som sender inn data er blokkert.",
+              "configuration": {
+                "whitelist": [
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/sykepenger/v1/sykmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/sykepenger/v1/sykmelding/*/pdf"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/sykepenger/v1/sykepengesoeknader"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/sykepenger/v1/sykepengesoeknad/*/pdf"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/sykepenger/v1/forespoersler"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/sykepenger/v1/inntektsmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/fp/v1/forespoersel/forespoersler"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/fp/v1/forespoersel/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/fp/v1/inntektsmelding/hent/inntektsmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/fp/v1/inntektsmelding/hent/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/k9/v1/forespoersel/forespoersler"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/k9/v1/forespoersel/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/k9/v1/inntektsmelding/hent/inntektsmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/k9/v1/inntektsmelding/hent/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/sykepenger/v1/sykmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/test/sykepenger/v1/sykmelding/*/pdf"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/sykepenger/v1/sykepengesoeknader"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/test/sykepenger/v1/sykepengesoeknad/*/pdf"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/sykepenger/v1/forespoersler"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/sykepenger/v1/inntektsmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/fp/v1/forespoersel/forespoersler"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/test/fp/v1/forespoersel/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/fp/v1/inntektsmelding/hent/inntektsmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/test/fp/v1/inntektsmelding/hent/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/k9/v1/forespoersel/forespoersler"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/test/k9/v1/forespoersel/*"
+                  },
+                  {
+                    "methods": [
+                      "POST"
+                    ],
+                    "pattern": "/test/k9/v1/inntektsmelding/hent/inntektsmeldinger"
+                  },
+                  {
+                    "methods": [
+                      "GET"
+                    ],
+                    "pattern": "/test/k9/v1/inntektsmelding/hent/*"
+                  }
+                ],
+                "normalizeRequestPath": true,
+                "decodeEncodedSlash": false
+              }
+            }
+          ],
+          "post": [],
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "id": "bbb6e2d7-c69f-533a-90b2-c805878ed3ee",
+  "path_mappings": [],
+  "proxy": {
+    "virtual_hosts": [
+      {
+        "path": "/nav/"
+      }
+    ],
+    "strip_context_path": false,
+    "preserve_host": false,
+    "logging": {
+      "mode": "NONE",
+      "content": "NONE",
+      "scope": "NONE"
+    },
+    "groups": [
+      {
+        "name": "gruppe-sykepenger-prod",
+        "endpoints": [
+          {
+            "name": "sykepenger-prod",
+            "target": "https://sykepenger-api.nav.no",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": false,
+            "headers": [],
+            "proxy": {
+              "enabled": false,
+              "useSystemProxy": false,
+              "port": 0,
+              "type": "HTTP"
+            },
+            "http": {
+              "connectTimeout": 5000,
+              "idleTimeout": 60000,
+              "keepAliveTimeout": 30000,
+              "keepAlive": true,
+              "readTimeout": 60000,
+              "pipelining": false,
+              "maxConcurrentConnections": 100,
+              "useCompression": true,
+              "propagateClientAcceptEncoding": false,
+              "followRedirects": false,
+              "clearTextUpgrade": false,
+              "version": "HTTP_1_1",
+              "maxHeaderSize": 8192,
+              "maxChunkSize": 8192
+            },
+            "ssl": {
+              "trustAll": false,
+              "hostnameVerifier": true,
+              "headers": []
+            },
+            "healthcheck": {
+              "steps": [],
+              "enabled": false,
+              "inherit": false
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 60000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "propagateClientAcceptEncoding": false,
+          "followRedirects": false,
+          "clearTextUpgrade": false,
+          "version": "HTTP_1_1",
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        }
+      },
+      {
+        "name": "gruppe-fp-prod",
+        "endpoints": [
+          {
+            "name": "fp-prod",
+            "target": "https://foreldrepenger-inntektsmelding-api.nav.no",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": false,
+            "headers": [],
+            "proxy": {
+              "enabled": false,
+              "useSystemProxy": false,
+              "port": 0,
+              "type": "HTTP"
+            },
+            "http": {
+              "connectTimeout": 5000,
+              "idleTimeout": 60000,
+              "keepAliveTimeout": 30000,
+              "keepAlive": true,
+              "readTimeout": 60000,
+              "pipelining": false,
+              "maxConcurrentConnections": 100,
+              "useCompression": true,
+              "propagateClientAcceptEncoding": false,
+              "followRedirects": false,
+              "clearTextUpgrade": false,
+              "version": "HTTP_1_1",
+              "maxHeaderSize": 8192,
+              "maxChunkSize": 8192
+            },
+            "ssl": {
+              "trustAll": false,
+              "hostnameVerifier": true,
+              "headers": []
+            },
+            "healthcheck": {
+              "steps": [],
+              "enabled": false,
+              "inherit": false
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 60000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "propagateClientAcceptEncoding": false,
+          "followRedirects": false,
+          "clearTextUpgrade": false,
+          "version": "HTTP_1_1",
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        }
+      },
+      {
+        "name": "gruppe-k9-prod",
+        "endpoints": [
+          {
+            "name": "k9-prod",
+            "target": "https://k9-inntektsmelding-api.nav.no",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": false,
+            "headers": [],
+            "proxy": {
+              "enabled": false,
+              "useSystemProxy": false,
+              "port": 0,
+              "type": "HTTP"
+            },
+            "http": {
+              "connectTimeout": 5000,
+              "idleTimeout": 60000,
+              "keepAliveTimeout": 30000,
+              "keepAlive": true,
+              "readTimeout": 60000,
+              "pipelining": false,
+              "maxConcurrentConnections": 100,
+              "useCompression": true,
+              "propagateClientAcceptEncoding": false,
+              "followRedirects": false,
+              "clearTextUpgrade": false,
+              "version": "HTTP_1_1",
+              "maxHeaderSize": 8192,
+              "maxChunkSize": 8192
+            },
+            "ssl": {
+              "trustAll": false,
+              "hostnameVerifier": true,
+              "headers": []
+            },
+            "healthcheck": {
+              "steps": [],
+              "enabled": false,
+              "inherit": false
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 60000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "propagateClientAcceptEncoding": false,
+          "followRedirects": false,
+          "clearTextUpgrade": false,
+          "version": "HTTP_1_1",
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        }
+      },
+      {
+        "name": "gruppe-sykepenger-test",
+        "endpoints": [
+          {
+            "name": "sykepenger-test",
+            "target": "https://sykepenger-api.ekstern.dev.nav.no",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": false,
+            "headers": [],
+            "proxy": {
+              "enabled": false,
+              "useSystemProxy": false,
+              "port": 0,
+              "type": "HTTP"
+            },
+            "http": {
+              "connectTimeout": 5000,
+              "idleTimeout": 60000,
+              "keepAliveTimeout": 30000,
+              "keepAlive": true,
+              "readTimeout": 60000,
+              "pipelining": false,
+              "maxConcurrentConnections": 100,
+              "useCompression": true,
+              "propagateClientAcceptEncoding": false,
+              "followRedirects": false,
+              "clearTextUpgrade": false,
+              "version": "HTTP_1_1",
+              "maxHeaderSize": 8192,
+              "maxChunkSize": 8192
+            },
+            "ssl": {
+              "trustAll": false,
+              "hostnameVerifier": true,
+              "headers": []
+            },
+            "healthcheck": {
+              "steps": [],
+              "enabled": false,
+              "inherit": false
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 60000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "propagateClientAcceptEncoding": false,
+          "followRedirects": false,
+          "clearTextUpgrade": false,
+          "version": "HTTP_1_1",
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        }
+      },
+      {
+        "name": "gruppe-fp-test",
+        "endpoints": [
+          {
+            "name": "fp-test",
+            "target": "https://foreldrepenger-inntektsmelding-api.ekstern.dev.nav.no",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": false,
+            "headers": [],
+            "proxy": {
+              "enabled": false,
+              "useSystemProxy": false,
+              "port": 0,
+              "type": "HTTP"
+            },
+            "http": {
+              "connectTimeout": 5000,
+              "idleTimeout": 60000,
+              "keepAliveTimeout": 30000,
+              "keepAlive": true,
+              "readTimeout": 60000,
+              "pipelining": false,
+              "maxConcurrentConnections": 100,
+              "useCompression": true,
+              "propagateClientAcceptEncoding": false,
+              "followRedirects": false,
+              "clearTextUpgrade": false,
+              "version": "HTTP_1_1",
+              "maxHeaderSize": 8192,
+              "maxChunkSize": 8192
+            },
+            "ssl": {
+              "trustAll": false,
+              "hostnameVerifier": true,
+              "headers": []
+            },
+            "healthcheck": {
+              "steps": [],
+              "enabled": false,
+              "inherit": false
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 60000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "propagateClientAcceptEncoding": false,
+          "followRedirects": false,
+          "clearTextUpgrade": false,
+          "version": "HTTP_1_1",
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        }
+      },
+      {
+        "name": "gruppe-k9-test",
+        "endpoints": [
+          {
+            "name": "k9-test",
+            "target": "https://k9-inntektsmelding-api.ekstern.dev.nav.no",
+            "weight": 1,
+            "backup": false,
+            "tenants": [],
+            "type": "http",
+            "inherit": false,
+            "headers": [],
+            "proxy": {
+              "enabled": false,
+              "useSystemProxy": false,
+              "port": 0,
+              "type": "HTTP"
+            },
+            "http": {
+              "connectTimeout": 5000,
+              "idleTimeout": 60000,
+              "keepAliveTimeout": 30000,
+              "keepAlive": true,
+              "readTimeout": 60000,
+              "pipelining": false,
+              "maxConcurrentConnections": 100,
+              "useCompression": true,
+              "propagateClientAcceptEncoding": false,
+              "followRedirects": false,
+              "clearTextUpgrade": false,
+              "version": "HTTP_1_1",
+              "maxHeaderSize": 8192,
+              "maxChunkSize": 8192
+            },
+            "ssl": {
+              "trustAll": false,
+              "hostnameVerifier": true,
+              "headers": []
+            },
+            "healthcheck": {
+              "steps": [],
+              "enabled": false,
+              "inherit": false
+            }
+          }
+        ],
+        "load_balancing": {
+          "type": "ROUND_ROBIN"
+        },
+        "http": {
+          "connectTimeout": 5000,
+          "idleTimeout": 60000,
+          "keepAliveTimeout": 30000,
+          "keepAlive": true,
+          "readTimeout": 60000,
+          "pipelining": false,
+          "maxConcurrentConnections": 100,
+          "useCompression": true,
+          "propagateClientAcceptEncoding": false,
+          "followRedirects": false,
+          "clearTextUpgrade": false,
+          "version": "HTTP_1_1",
+          "maxHeaderSize": 8192,
+          "maxChunkSize": 8192
+        }
+      }
+    ]
+  },
+  "response_templates": {},
+  "disable_membership_notifications": false
+}

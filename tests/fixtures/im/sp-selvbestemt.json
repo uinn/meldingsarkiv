@@ -1,0 +1,40 @@
+{
+  "sourceId": "sykepenger",
+  "ytelse": "sykepenger",
+  "id": "im-sp-2",
+  "fnr": "01019912345",
+  "json": {
+    "loepenr": 8,
+    "id": "im-sp-2",
+    "navReferanseId": "selvbestemt-ref-2",
+    "sykmeldtFnr": "01019912345",
+    "aarsakInnsending": "Ny",
+    "typeInnsending": "ARBEIDSGIVER_INITIERT",
+    "status": "GODKJENT",
+    "innsendtTid": "2026-03-02T09:05:44.12",
+    "versjon": 1,
+    "valideringsfeil": null,
+    "flereArbeidsforhold": null,
+    "agp": {
+      "perioder": [{"fom": "2026-02-09", "tom": "2026-02-24"}],
+      "egenmeldinger": [],
+      "redusertLoennIAgp": null
+    },
+    "inntekt": {
+      "beloep": 48250.5,
+      "inntektsdato": "2026-02-09",
+      "endringAarsaker": []
+    },
+    "refusjon": null,
+    "naturalytelser": [
+      {"naturalytelse": "ELEKTRONISKKOMMUNIKASJON", "verdiBeloep": 500, "sluttdato": "2026-02-09"}
+    ],
+    "arbeidsgiver": {
+      "orgnr": "888888888",
+      "tlf": "62430000",
+      "kontaktinformasjon": "Kari Kontakt"
+    },
+    "avsender": {"systemNavn": "HR_SYSTEM", "systemVersjon": "4.2"}
+  },
+  "sykmeldingsperioder": null
+}
