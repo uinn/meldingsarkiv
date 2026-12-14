@@ -1,4 +1,7 @@
 # Meldingsarkiv
+
+> Altinn 2 ble stengt 2026-06-19. Denne grenen er den gamle løsningen; den nye ligger på [`main`](https://github.com/uinn/meldingsarkiv/tree/main).
+
 ## Nedlasting av meldinger fra Altinn for lovpålagt arkivering
 
 Dette scriptet er et objekt-orientert PHP-script som logger inn i Altinn med virksomhetssertifikat, finner inntektsmeldinger og søknader om sykepenger, samt disses metadata, laster de ned og lagrer de på egnet sted med filnavn og sti på ønsket format.
