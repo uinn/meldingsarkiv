@@ -125,11 +125,11 @@ final class DeployScriptTest extends TestCase
     // ---- executed against a temp --base with a fake ssh (runs locally) and a fake composer
 
     /** @return array{int, string} */
-    private function deploy(string $base, string $args, array $env = []): array
+    private function deploy(string $base, string $args, array $env = [], string $sh = self::SH): array
     {
         $env += ['PATH' => __DIR__ . '/fixtures/fake-deploy:' . getenv('PATH')];
         $prefix = implode(' ', array_map(fn($k, $v) => $k . '=' . escapeshellarg((string) $v), array_keys($env), $env));
-        exec("env {$prefix} bash " . escapeshellarg(self::SH) . ' --host fake --base ' . escapeshellarg($base) . " {$args} 2>&1", $out, $code);
+        exec("env {$prefix} bash " . escapeshellarg($sh) . ' --host fake --base ' . escapeshellarg($base) . " {$args} 2>&1", $out, $code);
 
         return [$code, implode("\n", $out)];
     }
@@ -143,9 +143,32 @@ final class DeployScriptTest extends TestCase
         return $base;
     }
 
-    private static function sha(string $ref): string
+    private static function sha(string $ref, ?string $repo = null): string
     {
-        return trim((string) shell_exec('git -C ' . escapeshellarg(dirname(__DIR__)) . ' rev-parse ' . escapeshellarg($ref)));
+        return trim((string) shell_exec('git -C ' . escapeshellarg($repo ?? dirname(__DIR__)) . ' rev-parse ' . escapeshellarg($ref)));
+    }
+
+    /**
+     * A throwaway repo with deploy.sh and $commits commits, for tests that deploy older commits. The checkout
+     * itself may have a single commit (the public repo gets one per release) or be a shallow clone.
+     */
+    private static function repoWithHistory(int $commits): string
+    {
+        $repo = sys_get_temp_dir() . '/deploy-repo-' . bin2hex(random_bytes(4));
+        mkdir($repo . '/deploy', 0700, true);
+        mkdir($repo . '/src');
+        mkdir($repo . '/bin');
+        copy(self::SH, $repo . '/deploy/deploy.sh');
+        $git = 'git -C ' . escapeshellarg($repo) . ' -c user.name=test -c user.email=test@example.invalid -c commit.gpgsign=false';
+        exec($git . ' init -q');
+        for ($i = 1; $i <= $commits; $i++) {
+            file_put_contents($repo . '/src/Version.php', "<?php\nreturn {$i};\n");
+            file_put_contents($repo . '/bin/run.php', "<?php\n");
+            exec($git . ' add -A && ' . $git . ' commit -q -m ' . escapeshellarg("commit {$i}"), $out, $code);
+            self::assertSame(0, $code, 'git commit in ' . $repo);
+        }
+
+        return $repo;
     }
 
     public function testFirstDeployExitsZeroAndPointsCurrentAtIt(): void
@@ -166,20 +189,22 @@ final class DeployScriptTest extends TestCase
     public function testFailedDeployLeavesCurrentAndRollbackSkipsIt(): void
     {
         $base = $this->base();
+        $repo = self::repoWithHistory(3);
+        $sh = $repo . '/deploy/deploy.sh';
         try {
-            self::assertSame(0, $this->deploy($base, '--ref HEAD~2')[0]);
-            self::assertSame(0, $this->deploy($base, '--ref HEAD~1')[0]);
-            [$code, $out] = $this->deploy($base, '--ref HEAD', ['FAKE_COMPOSER_EXIT' => 1]);
+            self::assertSame(0, $this->deploy($base, '--ref HEAD~2', [], $sh)[0]);
+            self::assertSame(0, $this->deploy($base, '--ref HEAD~1', [], $sh)[0]);
+            [$code, $out] = $this->deploy($base, '--ref HEAD', ['FAKE_COMPOSER_EXIT' => 1], $sh);
 
             self::assertNotSame(0, $code);
             self::assertStringContainsString('current not switched', $out);
-            self::assertSame('releases/' . self::sha('HEAD~1'), readlink($base . '/current'));
+            self::assertSame('releases/' . self::sha('HEAD~1', $repo), readlink($base . '/current'));
 
-            [$code, $out] = $this->deploy($base, 'rollback');
+            [$code, $out] = $this->deploy($base, 'rollback', [], $sh);
             self::assertSame(0, $code, $out);
-            self::assertSame('releases/' . self::sha('HEAD~2'), readlink($base . '/current'), 'never the failed release');
+            self::assertSame('releases/' . self::sha('HEAD~2', $repo), readlink($base . '/current'), 'never the failed release');
         } finally {
-            exec('rm -rf ' . escapeshellarg($base));
+            exec('rm -rf ' . escapeshellarg($base) . ' ' . escapeshellarg($repo));
         }
     }
 

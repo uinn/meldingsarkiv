@@ -4,6 +4,13 @@ Alle endringer som betyr noe for den som drifter appen, står her. Formatet føl
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), og versjonene følger
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-12-14
+
+### Rettet
+
+- Testene går grønt i en fersk klone av det offentlige repoet. En deploy-test brukte de tre siste commitene i
+  repoet, men det offentlige repoet har én commit per versjon. Testen lager nå sitt eget repo. Appen er uendret.
+
 ## [3.0.0] - 2026-12-14
 
 Første offentlige versjon.
@@ -42,4 +49,5 @@ melding som sier hva den heter nå.
 - Et dokument mottatt før `ARCHIVE_FROM` logges som hoppet over én gang, ikke hver natt cursor-overlappet leser
   det på nytt.
 
+[3.0.1]: https://github.com/uinn/meldingsarkiv/releases/tag/v3.0.1
 [3.0.0]: https://github.com/uinn/meldingsarkiv/releases/tag/v3.0.0
